@@ -308,16 +308,40 @@ Deliberately not implemented in v0.1 — each belongs to a later milestone:
 
 ## References
 
-Empirical and mechanistic anchors. Author attributions here have been verified against the published records.
+Every citation below has been verified against the published record — volume, pages and author attribution checked, not recalled. Entries marked *used by* are load-bearing for specific code or results.
 
-1. Xu, J. et al. Magnetic sensitivity of cryptochrome 4 from a migratory songbird. *Nature* **594**, 535–540 (2021). [doi:10.1038/s41586-021-03618-9](https://doi.org/10.1038/s41586-021-03618-9)
-2. Timmer, D. et al. Tracking the Electron Transfer Cascade in European Robin Cryptochrome 4 Mutants. *JACS* **145**, 11566–11578 (2023). [doi:10.1021/jacs.3c00442](https://doi.org/10.1021/jacs.3c00442)
-3. Golesworthy, M. J. et al. Singlet–triplet dephasing in radical pairs in avian cryptochromes leads to time-dependent magnetic field effects. *J. Chem. Phys.* **159**, 105102 (2023). [doi:10.1063/5.0166675](https://doi.org/10.1063/5.0166675) — *source of `r_STD`*
-4. Luo, J. et al. Protein and Solvent Reorganization Drives Radical Pair Stability in Avian Cryptochrome 4a. *JACS* **147**, 43934–43945 (2025). [doi:10.1021/jacs.5c15726](https://doi.org/10.1021/jacs.5c15726) — *state nomenclature*
-5. Luo, J. et al. Protein–Solvent Interface Controls Proton-Coupled Reactivity in Cryptochrome 4a. *JACS* **148**, 29641–29648 (2026). [doi:10.1021/jacs.6c09345](https://doi.org/10.1021/jacs.6c09345) — *PCET product is a new radical pair*
-6. Hore, P. J. A hybrid compass mechanism combining radical pairs and magnetite crystals. *PNAS* **123**, e2524093123 (2026). [doi:10.1073/pnas.2524093123](https://doi.org/10.1073/pnas.2524093123) — *mechanism class M5*
-7. Rodgers, C. T., Norman, S. A., Henbest, K. B., Timmel, C. R. & Hore, P. J. Determination of Radical Re-encounter Probability Distributions from Magnetic Field Effects on Reaction Yields. *JACS* **129**, 6746–6755 (2007). [doi:10.1021/ja068209l](https://doi.org/10.1021/ja068209l) — *the classical ill-posed inverse problem*
-8. Pažėra, G. J., Fay, T. P., Solov'yov, I. A., Hore, P. J. & Gerhards, L. Spin Dynamics of Radical Pairs Using the Stochastic Schrödinger Equation in MolSpin. *J. Chem. Theory Comput.* **20**, 8412–8421 (2024). [doi:10.1021/acs.jctc.4c00361](https://doi.org/10.1021/acs.jctc.4c00361) — *convergence target*
+**The master equation**
+
+1. Haberkorn, R. Density matrix description of spin-selective radical pair reactions. *Mol. Phys.* **32**, 1491–1493 (1976). [doi:10.1080/00268977600102851](https://doi.org/10.1080/00268977600102851) — *the reaction term implemented in `spin.py`*
+
+**Cryptochrome: empirical anchors**
+
+2. Xu, J. et al. Magnetic sensitivity of cryptochrome 4 from a migratory songbird. *Nature* **594**, 535–540 (2021). [doi:10.1038/s41586-021-03618-9](https://doi.org/10.1038/s41586-021-03618-9)
+3. Timmer, D. et al. Tracking the Electron Transfer Cascade in European Robin Cryptochrome 4 Mutants. *JACS* **145**, 11566–11578 (2023). [doi:10.1021/jacs.3c00442](https://doi.org/10.1021/jacs.3c00442)
+4. Golesworthy, M. J. et al. Singlet–triplet dephasing in radical pairs in avian cryptochromes leads to time-dependent magnetic field effects. *J. Chem. Phys.* **159**, 105102 (2023). [doi:10.1063/5.0166675](https://doi.org/10.1063/5.0166675) — *used by: `r_STD` = 3–6 × 10⁷ s⁻¹, and the linewidth budget*
+5. Luo, J. et al. Protein and Solvent Reorganization Drives Radical Pair Stability in Avian Cryptochrome 4a. *JACS* **147**, 43934–43945 (2025). [doi:10.1021/jacs.5c15726](https://doi.org/10.1021/jacs.5c15726) — *used by: state nomenclature (RP_C / RP_D)*
+6. Luo, J. et al. Protein–Solvent Interface Controls Proton-Coupled Reactivity in Cryptochrome 4a. *JACS* **148**, 29641–29648 (2026). [doi:10.1021/jacs.6c09345](https://doi.org/10.1021/jacs.6c09345) — *used by: RP_E and RP_Dprime as first-class states; the PCET product is a new radical pair, not a sink*
+
+**Mechanism proposals and inverse problems**
+
+7. Hore, P. J. A hybrid compass mechanism combining radical pairs and magnetite crystals. *PNAS* **123**, e2524093123 (2026). [doi:10.1073/pnas.2524093123](https://doi.org/10.1073/pnas.2524093123) — *used by: mechanism class M5 and `hybrid.py`*
+8. Rodgers, C. T., Norman, S. A., Henbest, K. B., Timmel, C. R. & Hore, P. J. Determination of Radical Re-encounter Probability Distributions from Magnetic Field Effects on Reaction Yields. *JACS* **129**, 6746–6755 (2007). [doi:10.1021/ja068209l](https://doi.org/10.1021/ja068209l) — *the classical ill-posed inverse problem this work generalises*
+
+**Engineered flavoprotein spin sensors**
+
+The same flavin–tryptophan radical pair modelled here now underpins engineered quantum sensors, which is the setting for the measurement-design results above.
+
+9. Feder, J. et al. A fluorescent-protein spin qubit. *Nature* (2025). [doi:10.1038/s41586-025-09417-w](https://doi.org/10.1038/s41586-025-09417-w)
+10. Quantum spin resonance in engineered proteins for multimodal sensing. *Nature* **649**, 1172–1179 (2026). [doi:10.1038/s41586-025-09971-3](https://doi.org/10.1038/s41586-025-09971-3) — *used by: MagLOV operating point (21.6 mT, ~604 MHz, 80 MHz linewidth, 26 µT/√Hz) in `resonance.py`*
+11. Meng, K., Nie, L., Berger, J. et al. Optically detected and radio wave-controlled spin chemistry in flavoproteins. *Nat. Biotechnol.* (2026). [doi:10.1038/s41587-026-03158-5](https://doi.org/10.1038/s41587-026-03158-5)
+
+**Software this package does not attempt to replace**
+
+Both implement RF/microwave driving, ODMR, relaxation and powder averaging, which are deliberately out of scope here (see [Limitations](#limitations-and-scope)).
+
+12. Nielsen, C. & Solov'yov, I. A. MolSpin — Flexible and extensible general spin dynamics software. *J. Chem. Phys.* **151**, 194105 (2019). [doi:10.1063/1.5125043](https://doi.org/10.1063/1.5125043)
+13. Pažėra, G. J., Fay, T. P., Solov'yov, I. A., Hore, P. J. & Gerhards, L. Spin Dynamics of Radical Pairs Using the Stochastic Schrödinger Equation in MolSpin. *J. Chem. Theory Comput.* **20**, 8412–8421 (2024). [doi:10.1021/acs.jctc.4c00361](https://doi.org/10.1021/acs.jctc.4c00361) — *convergence target*
+14. Antill, L. M. & Vatai, E. RadicalPy: A Tool for Spin Dynamics Simulations. *J. Chem. Theory Comput.* **20**, 9488–9499 (2024). [doi:10.1021/acs.jctc.4c00887](https://doi.org/10.1021/acs.jctc.4c00887)
 
 ---
 
