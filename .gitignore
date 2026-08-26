@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+*.egg-info/
+build/
+dist/
+.DS_Store
+
+# Scraped literature-search dumps (bulk search-engine output, not project data)
+Kimi_Agent_Blueprint Verification Review/cry4a_tests/novelty/
