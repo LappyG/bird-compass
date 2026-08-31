@@ -309,6 +309,37 @@ full FMN + donor manifold (12–20 nuclei, Liouville dimension 10⁸–10¹²), 
 beyond dense propagation. [MolSpin](https://doi.org/10.1063/1.5125043) and
 [RadicalPy](https://doi.org/10.1021/acs.jctc.4c00887) already cover that ground.
 
+## Worked example: driving RadicalPy's forward model
+
+[`examples/radicalpy_odmr_identifiability.py`](examples/radicalpy_odmr_identifiability.py)
+points the engine at a forward model built entirely by
+[RadicalPy](https://doi.org/10.1021/acs.jctc.4c00887), which ships an `odmr`
+experiment this package deliberately does not implement. RadicalPy supplies the
+physics; `cry4a.structural` supplies the analysis. It imports nothing from
+`cry4a.spin`, and lives outside the package so the numpy/scipy-only dependency
+set and the CI matrix are untouched.
+
+The system follows RadicalPy's own `examples/tr_odmr.py` — flavin anion /
+tryptophan cation with the N5 nitrogen at **B0 = 21.6 mT**, which is also the
+MagLOV operating point. Analysing `krec`, `kesc` and `kSTD` in log-space:
+
+| Observable | rank | σ ratios |
+|---|---|---|
+| `product_yield_sums` (raw) | 3/3 | [1, 0.061, 0.010] |
+| `MARY` (normalised) | 3/3 | [1, **0.399**, **0.115**] |
+
+All three rates are identifiable from one RF sweep — including `kSTD`, the
+dephasing rate that [result 3](#3-measured-dephasing-erodes-spin-based-discrimination--but-not-the-kinetic-degeneracy)
+shows dominates the physics.
+
+The conditioning result was a surprise and is worth recording: **normalising the
+observable improved conditioning by 6–11× rather than destroying it.** The
+intuition that normalisation throws information away is common and, for this
+observable, wrong — MARY emphasises frequency-dependent structure, and that
+structure is what carries the parameter information.
+
+Run it with `pip install radicalpy` first.
+
 ## The standalone identifiability engine
 
 `cry4a/structural.py` imports **only numpy** — no spin physics, no scipy, no
