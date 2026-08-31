@@ -34,8 +34,20 @@ import numpy as np
 DEGENERACY_TOLERANCE: float = 1e-10
 """Singular-value ratio below which a direction counts as exactly degenerate."""
 
-RELATIVE_STEP: float = 1e-4
-"""Default central-difference step, relative to each parameter's magnitude."""
+RELATIVE_STEP: float = 1e-5
+"""Default central-difference step, relative to each parameter's magnitude.
+
+Chosen near the optimum for central differences, h ~ eps^(1/3) ~ 6e-6, where
+truncation error O(h^2) and roundoff error O(eps/h) balance. The choice is not
+cosmetic: it sets the smallest singular-value ratio the method can resolve, and
+therefore whether DEGENERACY_TOLERANCE is reachable at all.
+
+An exactly degenerate model whose degenerate parameters have unequal magnitudes
+gets unequal absolute steps, so its identical Jacobian columns differ at O(h^2).
+At the previous default of 1e-4 that floor was ~6e-10, ABOVE the 1e-10 tolerance,
+which reported such a model as identifiable -- a false negative on precisely what
+this module exists to detect. See test_step_size_floor in tests/test_structural_numerics.py.
+"""
 
 
 def finite_difference_jacobian(
