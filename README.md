@@ -13,7 +13,7 @@ This package asks the prior question: **can the published measurement types tell
 
 It implements Haberkorn spin dynamics with singlet–triplet dephasing over an extended mechanism graph, plus a sensitivity-rank engine that certifies when parameters are *structurally* non-identifiable and names the offending combination.
 
-> **What this is:** a working simulator with 150 tests and five concrete results (below). Every rate constant is a documented placeholder, not a measurement — see [Data contract](#data-contract). No machine learning; the identifiability results are linear algebra.
+> **What this is:** a working simulator with 173 tests and five concrete results (below). Every rate constant is a documented placeholder, not a measurement — see [Data contract](#data-contract). No machine learning; the identifiability results are linear algebra.
 >
 > The `Kimi_Agent_Blueprint Verification Review/` folder contains exploratory planning documents written while scoping the project. They are working notes, not submitted or peer-reviewed work.
 
@@ -27,7 +27,7 @@ Requires Python ≥ 3.10, numpy and scipy only. CI runs the suite on Python 3.10
 python3 -m venv .venv && .venv/bin/python -m pip install -e '.[test]'
 ```
 
-Run the test suite (150 tests, ~3 s):
+Run the test suite (173 tests, ~3 s):
 
 ```bash
 .venv/bin/python -m pytest
@@ -220,7 +220,7 @@ Every physics claim is pinned to a closed form or an independent limit, not to a
 
 The Zeno check is the strongest of these: it validates the dissipator against physics derived independently of the implementation.
 
-**150 tests.** The original 10-test pilot suite is preserved verbatim in `tests/test_pilot_radical_pair.py`, with one compatibility fix: its `getattr(np, "trapezoid", np.trapz)` shim raised `AttributeError` on numpy ≥ 2 because Python evaluates the fallback argument eagerly. It is now `np.trapezoid if hasattr(np, "trapezoid") else np.trapz`. No test logic changed.
+**173 tests.** The original 10-test pilot suite is preserved verbatim in `tests/test_pilot_radical_pair.py`, with one compatibility fix: its `getattr(np, "trapezoid", np.trapz)` shim raised `AttributeError` on numpy ≥ 2 because Python evaluates the fallback argument eagerly. It is now `np.trapezoid if hasattr(np, "trapezoid") else np.trapz`. No test logic changed.
 
 ---
 
