@@ -185,6 +185,21 @@ _PAIR_SHAPE: Mapping[State, tuple[str, float, float]] = MappingProxyType(
     }
 )
 
+K_DPRIME_INFERRED_RANGE: tuple[float, float] = (1.0e0, 1.0e3)
+"""Plausible decay range for the deprotonated pair RP_Dprime, s^-1.
+
+Meng et al., Nat. Biotechnol. (2026), attribute their slowly building ODMR
+contrast to long-lived states formed by "redox or (de)protonation reactions"
+which "decay on the timescale of milliseconds to seconds" -- i.e. 1e0-1e3 s^-1.
+
+NOT the shipped default, deliberately. The default k_Dprime = 5e5 s^-1 is matched
+to the 2 microsecond observation window (k*T ~ 1). Adopting this slower range
+REQUIRES lengthening the window: at 1e2 s^-1 over 2 microseconds the
+log-sensitivity ratio is ~6e-5, so the rate is not in the data at all. See
+tests/test_log_sensitivity.py. This is an inference about CraCry/iLOV, not a
+measurement on avian Cry4a.
+"""
+
 R_STD_LITERATURE_RANGE: tuple[float, float] = (3.0e7, 6.0e7)
 """Measured singlet-triplet dephasing window, s^-1 (Golesworthy 2023).
 

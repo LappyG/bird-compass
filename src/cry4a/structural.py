@@ -134,16 +134,46 @@ def analyze_jacobian(
     )
 
 
+def log_sensitivity_jacobian(
+    function: Callable[[np.ndarray], np.ndarray],
+    params: np.ndarray,
+    rel_step: float = RELATIVE_STEP,
+) -> np.ndarray:
+    """Jacobian with respect to log-parameters: columns are k * dy/dk.
+
+    For rate constants spanning orders of magnitude this is the meaningful
+    sensitivity. An absolute Jacobian can declare a very slow rate identifiable
+    even when it cannot be measured, because dy/dk saturates at a non-zero
+    constant as k -> 0 (d/dk of exp(-k t) tends to -t). The log-sensitivity
+    k * dy/dk instead vanishes linearly in k, which is the behaviour that
+    matches "this rate leaves no signature in the observation window".
+
+    All parameters must be strictly positive.
+    """
+    params = np.asarray(params, dtype=float)
+    if np.any(params <= 0.0):
+        raise ValueError("log-sensitivity requires strictly positive parameters")
+
+    jacobian = finite_difference_jacobian(function, params, rel_step=rel_step)
+    return jacobian * params[np.newaxis, :]
+
+
 def analyze_model(
     function: Callable[[np.ndarray], np.ndarray],
     params: np.ndarray,
     parameter_names: Sequence[str],
     tolerance: float = DEGENERACY_TOLERANCE,
     rel_step: float = RELATIVE_STEP,
+    log_space: bool = False,
 ) -> IdentifiabilityReport:
-    """Rank analysis of any forward model: params -> observable vector."""
+    """Rank analysis of any forward model: params -> observable vector.
+
+    Set `log_space=True` to analyse sensitivity to log-parameters, which is the
+    appropriate choice for rate constants; see log_sensitivity_jacobian.
+    """
+    builder = log_sensitivity_jacobian if log_space else finite_difference_jacobian
     return analyze_jacobian(
-        finite_difference_jacobian(function, params, rel_step=rel_step),
+        builder(function, params, rel_step=rel_step),
         parameter_names,
         tolerance=tolerance,
     )

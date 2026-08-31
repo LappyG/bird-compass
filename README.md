@@ -13,7 +13,7 @@ This package asks the prior question: **can the published measurement types tell
 
 It implements Haberkorn spin dynamics with singlet–triplet dephasing over an extended mechanism graph, plus a sensitivity-rank engine that certifies when parameters are *structurally* non-identifiable and names the offending combination.
 
-> **What this is:** a working simulator with 132 tests and four concrete results (below). Every rate constant is a documented placeholder, not a measurement — see [Data contract](#data-contract). No machine learning; the identifiability results are linear algebra.
+> **What this is:** a working simulator with 142 tests and five concrete results (below). Every rate constant is a documented placeholder, not a measurement — see [Data contract](#data-contract). No machine learning; the identifiability results are linear algebra.
 >
 > The `Kimi_Agent_Blueprint Verification Review/` folder contains exploratory planning documents written while scoping the project. They are working notes, not submitted or peer-reviewed work.
 
@@ -27,7 +27,7 @@ Requires Python ≥ 3.10, numpy and scipy only. CI runs the suite on Python 3.10
 python3 -m venv .venv && .venv/bin/python -m pip install -e '.[test]'
 ```
 
-Run the test suite (132 tests, ~3 s):
+Run the test suite (142 tests, ~3 s):
 
 ```bash
 .venv/bin/python -m pytest
@@ -130,6 +130,24 @@ Meanwhile **H2 is completely untouched** — identical singular values to every 
 
 That contrast is the substantive finding: **kinetic degeneracies are robust; spin-based discrimination is fragile.** Any identifiability claim computed without dephasing is optimistic.
 
+### 5. A rate is only measurable when `k·T ≈ 1` — in both directions
+
+Rate constants span orders of magnitude, so the meaningful sensitivity is `∂y/∂ln k = k·∂y/∂k`, not `∂y/∂k`. This is not cosmetic. Because `d/dk e^{−kt} → −t` as `k → 0`, the *absolute* Jacobian saturates at a non-zero constant and will call an unmeasurably slow rate identifiable. The log-sensitivity vanishes instead.
+
+Singular-value ratio for `(k_rec, k_Dprime)`, log-parameterised:
+
+| Window | k = 5×10⁵ | 10⁴ | 10² | 1 s⁻¹ |
+|---|---|---|---|---|
+| **2 µs** *(shipped)* | **0.177** | 6.4×10⁻³ | 6.5×10⁻⁵ | 6.5×10⁻⁷ |
+| 2 ms | 2.4×10⁻² | **0.325** | 0.137 | 1.5×10⁻³ |
+| 2 s | 0.00 → rank **0/2** | 1.4×10⁻²⁴ → rank **1/2** | **0.195** | **0.336** |
+
+In the `k·T ≪ 1` regime conditioning falls **linearly in k** — each decade of slowing costs exactly one decade of sensitivity, a predictable penalty rather than a cliff. And it degrades in the other direction too: a 2 µs lifetime observed over 2 s has finished before the first sample, so the rank collapses outright.
+
+**Why this matters for `k_Dprime`.** Meng et al. infer that the long-lived (de)protonated states decay on ms-to-s timescales. At 10² s⁻¹ in the shipped 2 µs window the log-sensitivity ratio is 6.5×10⁻⁵ — that rate is simply not in the data. So the literature range is *documented*, not adopted: using it means lengthening the window to match, and a matched window recovers it (0.195, a >10³× improvement).
+
+Note this is practical, not structural, non-identifiability — the ratio never crosses the 10⁻¹⁰ degeneracy threshold. Distinguishing the two is the whole point of the tolerance.
+
 ---
 
 ## Mechanism graph
@@ -202,7 +220,7 @@ Every physics claim is pinned to a closed form or an independent limit, not to a
 
 The Zeno check is the strongest of these: it validates the dissipator against physics derived independently of the implementation.
 
-**132 tests.** The original 10-test pilot suite is preserved verbatim in `tests/test_pilot_radical_pair.py`, with one compatibility fix: its `getattr(np, "trapezoid", np.trapz)` shim raised `AttributeError` on numpy ≥ 2 because Python evaluates the fallback argument eagerly. It is now `np.trapezoid if hasattr(np, "trapezoid") else np.trapz`. No test logic changed.
+**142 tests.** The original 10-test pilot suite is preserved verbatim in `tests/test_pilot_radical_pair.py`, with one compatibility fix: its `getattr(np, "trapezoid", np.trapz)` shim raised `AttributeError` on numpy ≥ 2 because Python evaluates the fallback argument eagerly. It is now `np.trapezoid if hasattr(np, "trapezoid") else np.trapz`. No test logic changed.
 
 ---
 
@@ -341,9 +359,10 @@ by "redox or (de)protonation reactions" that "decay on the timescale of
 milliseconds to seconds". Two consequences worth stating plainly:
 
 - The placeholder `k_Dprime = 5 × 10⁵ s⁻¹` is a 2 µs lifetime, three to six
-  orders of magnitude faster than that inference. It was chosen for consistency
-  with the pilot suite, not from data — as the [Data contract](#data-contract)
-  requires it to be flagged.
+  orders of magnitude faster than that inference. It is kept deliberately,
+  because it is matched to the 2 µs window (`k·T ≈ 1`); the literature-inferred
+  range is documented as `K_DPRIME_INFERRED_RANGE` instead of silently adopted.
+  Adopting it requires lengthening the window — see key result 5.
 - A photostationary observable integrates over many excitation cycles. This is
   now quantified rather than merely flagged — see key result 4: rank falls to
   min(gates, parameters), and H2's falsification route additionally requires at
