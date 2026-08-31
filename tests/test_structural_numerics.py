@@ -94,3 +94,40 @@ def test_a_genuinely_identifiable_model_is_not_called_degenerate() -> None:
     # Assert
     assert report.rank == 2
     assert not report.is_degenerate
+
+
+def test_null_direction_sign_is_canonical() -> None:
+    """Singular-vector signs must not depend on the BLAS implementation.
+
+    An SVD fixes singular vectors only up to sign, and LAPACK's choice differs
+    between macOS Accelerate and OpenBLAS. This surfaced as a CI failure where
+    the same degeneracy reported '+0.707*k_a -0.707*k_b' locally and
+    '-0.707*k_a +0.707*k_b' on Linux -- identical physics, different string.
+    """
+    # Act
+    report = analyze_model(_sum_only_model, np.array([1.0, 2.0]), ("k_a", "k_b"))
+    direction = report.degenerate_directions[0]
+
+    # Assert -- largest-magnitude component positive; ties take the earliest
+    assert direction[np.argmax(np.abs(direction))] > 0.0
+    assert report.describe_direction(direction) == "+0.707*k_a -0.707*k_b"
+
+
+def test_canonical_sign_holds_for_every_reported_direction() -> None:
+    """The convention applies to all null directions, not just the first."""
+    # Arrange -- three parameters, only one combination constrained
+    times = np.linspace(0.0, 1.0, 40)
+
+    def one_combination(params: np.ndarray) -> np.ndarray:
+        return np.exp(-(params[0] + params[1] + params[2]) * times)
+
+    # Act
+    report = analyze_model(
+        one_combination, np.array([1.0, 1.0, 1.0]), ("k_a", "k_b", "k_c")
+    )
+
+    # Assert
+    assert report.rank == 1
+    assert len(report.degenerate_directions) == 2
+    for direction in report.degenerate_directions:
+        assert direction[np.argmax(np.abs(direction))] > 0.0
