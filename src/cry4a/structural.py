@@ -34,6 +34,9 @@ import numpy as np
 DEGENERACY_TOLERANCE: float = 1e-10
 """Singular-value ratio below which a direction counts as exactly degenerate."""
 
+_SIGN_THRESHOLD: float = 1e-6
+"""Relative magnitude above which a component counts for the sign convention."""
+
 RELATIVE_STEP: float = 1e-5
 """Default central-difference step, relative to each parameter's magnitude.
 
@@ -86,14 +89,23 @@ def _canonical_signs(right_vectors: np.ndarray) -> np.ndarray:
     different string. That is a real problem for a tool whose null directions get
     quoted in papers and pinned in tests.
 
-    Convention: the component of largest magnitude is made positive. Ties resolve
-    to the earliest such component, so an antisymmetric direction over equal-
-    magnitude parameters reports the first parameter positive.
+    Convention: the FIRST component of significant magnitude is made positive.
+
+    "First significant" rather than "largest" is deliberate. An antisymmetric
+    direction such as (0.707, -0.707) has two components of equal magnitude, and
+    which one floating-point arithmetic reports as marginally larger varies by
+    platform -- picking the largest therefore reintroduces exactly the
+    non-determinism this function exists to remove. Thresholding and taking the
+    first index is invariant to that.
     """
     if right_vectors.size == 0:
         return right_vectors
 
-    leading = np.argmax(np.abs(right_vectors), axis=1)
+    magnitudes = np.abs(right_vectors)
+    peak = magnitudes.max(axis=1, keepdims=True)
+    significant = magnitudes > _SIGN_THRESHOLD * np.where(peak > 0.0, peak, 1.0)
+    leading = np.argmax(significant, axis=1)
+
     signs = np.sign(right_vectors[np.arange(right_vectors.shape[0]), leading])
     signs[signs == 0.0] = 1.0
     return right_vectors * signs[:, np.newaxis]

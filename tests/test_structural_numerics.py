@@ -24,6 +24,13 @@ from cry4a.structural import (
 
 _TIMES = np.linspace(0.0, 1.0, 50)
 
+def _first_significant(direction: np.ndarray, threshold: float = 1e-6) -> float:
+    """The component the sign convention keys on: first above a relative cut."""
+    magnitudes = np.abs(direction)
+    peak = magnitudes.max() or 1.0
+    return float(direction[np.argmax(magnitudes > threshold * peak)])
+
+
 
 def _sum_only_model(params: np.ndarray) -> np.ndarray:
     """Depends on the two parameters only through their sum: exactly degenerate."""
@@ -108,8 +115,8 @@ def test_null_direction_sign_is_canonical() -> None:
     report = analyze_model(_sum_only_model, np.array([1.0, 2.0]), ("k_a", "k_b"))
     direction = report.degenerate_directions[0]
 
-    # Assert -- largest-magnitude component positive; ties take the earliest
-    assert direction[np.argmax(np.abs(direction))] > 0.0
+    # Assert -- first significant component positive
+    assert _first_significant(direction) > 0.0
     assert report.describe_direction(direction) == "+0.707*k_a -0.707*k_b"
 
 
@@ -130,4 +137,44 @@ def test_canonical_sign_holds_for_every_reported_direction() -> None:
     assert report.rank == 1
     assert len(report.degenerate_directions) == 2
     for direction in report.degenerate_directions:
-        assert direction[np.argmax(np.abs(direction))] > 0.0
+        assert _first_significant(direction) > 0.0
+
+
+def test_canonicalisation_is_invariant_to_input_sign() -> None:
+    """The property that was broken, tested independently of the local BLAS.
+
+    A platform's LAPACK may hand back v or -v. Canonicalisation must map both to
+    the same output, including for antisymmetric directions whose components are
+    equal in magnitude -- the case where "largest magnitude" is ill-defined and
+    the first attempt at this function failed on Linux CI.
+    """
+    # Arrange
+    from cry4a.structural import _canonical_signs
+
+    cases = [
+        np.array([[0.7071067811865476, -0.7071067811865475]]),   # near-tie, as LAPACK returns it
+        np.array([[-0.7071067811865475, 0.7071067811865476]]),   # the other platform's sign
+        np.array([[0.0, 1.0]]),
+        np.array([[1e-18, -1.0]]),                                # negligible leading component
+        np.array([[0.577, 0.577, -0.577]]),
+    ]
+
+    # Act / Assert
+    for vectors in cases:
+        forward = _canonical_signs(vectors.copy())
+        flipped = _canonical_signs(-vectors.copy())
+        assert forward == pytest.approx(flipped, abs=1e-15), (
+            f"sign canonicalisation not invariant for {vectors}"
+        )
+
+
+def test_canonicalisation_picks_the_first_significant_component() -> None:
+    """A negligible leading component must not decide the sign."""
+    # Arrange
+    from cry4a.structural import _canonical_signs
+
+    # Act -- the 1e-18 entry is below threshold, so the -1.0 entry decides
+    result = _canonical_signs(np.array([[1e-18, -1.0]]))
+
+    # Assert
+    assert result[0, 1] > 0.0
