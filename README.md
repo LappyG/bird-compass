@@ -308,6 +308,31 @@ Rules that follow:
 
 ## Limitations and scope
 
+**The observable class is a µs transient, not a photostationary accumulation.**
+Every observable here is either a time-resolved population over a ~2 µs window or
+an instantaneous singlet yield. The flavoprotein ODMR experiments measure
+something structurally different: Meng et al. (ref 11) find the contrast builds
+over ~0.5–1 s, which they attribute to accumulation of long-lived states formed
+by "redox or (de)protonation reactions" that "decay on the timescale of
+milliseconds to seconds". Two consequences worth stating plainly:
+
+- The placeholder `k_Dprime = 5 × 10⁵ s⁻¹` is a 2 µs lifetime, three to six
+  orders of magnitude faster than that inference. It was chosen for consistency
+  with the pilot suite, not from data — as the [Data contract](#data-contract)
+  requires it to be flagged.
+- A photostationary observable integrates over many excitation cycles, so it
+  cannot carry the time-resolved information the identifiability results here are
+  computed against. Whether the rates in this graph remain identifiable from an
+  accumulated readout is an open question this package can pose but does not yet
+  answer.
+
+**Zero-field splitting is not modelled**, so the discriminator Meng et al. use to
+exclude a triplet-state origin — a triplet mechanism "would be expected to
+produce a pronounced zero-field splitting in the GHz range, which is not
+observed" — cannot be reproduced here. That argument needs the electron–electron
+dipolar term `D`, which the Hamiltonian omits.
+
+
 Deliberately not implemented in v0.1 — each belongs to a later milestone:
 
 - **Any ML or inference** — classifiers, ABC, neural posterior estimation.
@@ -346,17 +371,22 @@ Every citation below has been verified against the published record — volume, 
 
 The same flavin–tryptophan radical pair modelled here now underpins engineered quantum sensors, which is the setting for the measurement-design results above.
 
-9. Feder, J. et al. A fluorescent-protein spin qubit. *Nature* (2025). [doi:10.1038/s41586-025-09417-w](https://doi.org/10.1038/s41586-025-09417-w)
-10. Quantum spin resonance in engineered proteins for multimodal sensing. *Nature* **649**, 1172–1179 (2026). [doi:10.1038/s41586-025-09971-3](https://doi.org/10.1038/s41586-025-09971-3) — *used by: MagLOV operating point (21.6 mT, ~604 MHz, 80 MHz linewidth, 26 µT/√Hz) in `resonance.py`*
-11. Meng, K., Nie, L., Berger, J. et al. Optically detected and radio wave-controlled spin chemistry in flavoproteins. *Nat. Biotechnol.* (2026). [doi:10.1038/s41587-026-03158-5](https://doi.org/10.1038/s41587-026-03158-5)
+9. Feder, J. S. et al. A fluorescent-protein spin qubit. *Nature* **645**, 73–79 (2025). [doi:10.1038/s41586-025-09417-w](https://doi.org/10.1038/s41586-025-09417-w)
+10. Abrahams, G. et al. Quantum spin resonance in engineered proteins for multimodal sensing. *Nature* **649**, 1172–1179 (2026). [doi:10.1038/s41586-025-09971-3](https://doi.org/10.1038/s41586-025-09971-3) — *used by: MagLOV operating point (21.6 mT, ~604 MHz, 80 MHz linewidth, 26 µT/√Hz) in `resonance.py`*
+11. Meng, K., Nie, L., Berger, J., von Grafenstein, N. R., Einholz, C., Weber, S., Essen, L.-O., Rizzato, R., Schleicher, E. & Bucher, D. B. Optically detected and radio wave-controlled spin chemistry in flavoproteins. *Nat. Biotechnol.* (2026). [doi:10.1038/s41587-026-03158-5](https://doi.org/10.1038/s41587-026-03158-5) — *used by: iLOV 70–75 MHz and CraCry 95–105 MHz linewidths, and the ¹⁵N control*
+
+**Why radio-frequency observables matter beyond the laboratory**
+
+15. Ritz, T., Thalau, P., Phillips, J. B., Wiltschko, R. & Wiltschko, W. Resonance effects indicate a radical-pair mechanism for avian magnetic compass. *Nature* **429**, 177–180 (2004). [doi:10.1038/nature02534](https://doi.org/10.1038/nature02534) — *weak RF fields disrupt orientation, the original in-vivo evidence for the mechanism*
+16. Engels, S. et al. Anthropogenic electromagnetic noise disrupts magnetic compass orientation in a migratory bird. *Nature* **509**, 353–356 (2014). [doi:10.1038/nature13290](https://doi.org/10.1038/nature13290) — *the applied stake: urban electromagnetic noise measurably impairs migration*
 
 **Software this package does not attempt to replace**
 
 Both implement RF/microwave driving, ODMR, relaxation and powder averaging, which are deliberately out of scope here (see [Limitations](#limitations-and-scope)).
 
-12. Nielsen, C. & Solov'yov, I. A. MolSpin — Flexible and extensible general spin dynamics software. *J. Chem. Phys.* **151**, 194105 (2019). [doi:10.1063/1.5125043](https://doi.org/10.1063/1.5125043)
-13. Pažėra, G. J., Fay, T. P., Solov'yov, I. A., Hore, P. J. & Gerhards, L. Spin Dynamics of Radical Pairs Using the Stochastic Schrödinger Equation in MolSpin. *J. Chem. Theory Comput.* **20**, 8412–8421 (2024). [doi:10.1021/acs.jctc.4c00361](https://doi.org/10.1021/acs.jctc.4c00361) — *convergence target*
-14. Antill, L. M. & Vatai, E. RadicalPy: A Tool for Spin Dynamics Simulations. *J. Chem. Theory Comput.* **20**, 9488–9499 (2024). [doi:10.1021/acs.jctc.4c00887](https://doi.org/10.1021/acs.jctc.4c00887)
+17. Nielsen, C. & Solov'yov, I. A. MolSpin — Flexible and extensible general spin dynamics software. *J. Chem. Phys.* **151**, 194105 (2019). [doi:10.1063/1.5125043](https://doi.org/10.1063/1.5125043)
+18. Pažėra, G. J., Fay, T. P., Solov'yov, I. A., Hore, P. J. & Gerhards, L. Spin Dynamics of Radical Pairs Using the Stochastic Schrödinger Equation in MolSpin. *J. Chem. Theory Comput.* **20**, 8412–8421 (2024). [doi:10.1021/acs.jctc.4c00361](https://doi.org/10.1021/acs.jctc.4c00361) — *convergence target*
+19. Antill, L. M. & Vatai, E. RadicalPy: A Tool for Spin Dynamics Simulations. *J. Chem. Theory Comput.* **20**, 9488–9499 (2024). [doi:10.1021/acs.jctc.4c00887](https://doi.org/10.1021/acs.jctc.4c00887)
 
 ---
 
