@@ -92,6 +92,54 @@ def magnetic_field_effect(
     return float(yields[1] - yields[0])
 
 
+_trapezoid = np.trapezoid if hasattr(np, "trapezoid") else np.trapz
+
+
+def integrated_observable(config: MechanismConfig, times: np.ndarray) -> float:
+    """Time-integral of the weighted observable: a single accumulated scalar.
+
+    Models a photostationary readout. Under continuous excitation with a cycle
+    time long against the radical-pair lifetime, an accumulating long-lived
+    product reports the integrated flux through the visible states rather than
+    their instantaneous populations. Meng et al. (2026) observe exactly this: the
+    ODMR contrast builds over ~0.5-1 s from states decaying on ms-to-s
+    timescales, so the measurement is an accumulation, not a transient.
+
+    Collapsing a time series to one number destroys information, and how much is
+    an identifiability question -- see gated_observable.
+    """
+    times = np.asarray(times, dtype=float)
+    return float(_trapezoid(weighted_observable(config, times), times))
+
+
+def gated_observable(
+    config: MechanismConfig, times: np.ndarray, gates: int
+) -> np.ndarray:
+    """Partial integrals of the weighted observable over `gates` equal windows.
+
+    A gated readout sits between the two extremes: `gates=1` is the fully
+    accumulated photostationary scalar, while large `gates` approaches the
+    time-resolved trace. Physically this is pulsed detection with a variable
+    readout delay, which Meng et al. already perform.
+    """
+    if gates < 1:
+        raise ValueError(f"gates must be at least 1, got {gates}")
+
+    times = np.asarray(times, dtype=float)
+    signal = weighted_observable(config, times)
+    edges = np.linspace(0, times.size - 1, gates + 1).astype(int)
+    if len(set(edges)) != len(edges):
+        raise ValueError(f"{gates} gates is too many for {times.size} samples")
+
+    return np.array(
+        [
+            _trapezoid(signal[start : stop + 1], times[start : stop + 1])
+            for start, stop in zip(edges[:-1], edges[1:])
+        ],
+        dtype=float,
+    )
+
+
 def field_at_pair(
     config: MechanismConfig, theta_rad: float, applied_T: float
 ) -> tuple[float, tuple[float, float, float]]:

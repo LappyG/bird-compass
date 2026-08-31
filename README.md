@@ -13,7 +13,7 @@ This package asks the prior question: **can the published measurement types tell
 
 It implements Haberkorn spin dynamics with singlet–triplet dephasing over an extended mechanism graph, plus a sensitivity-rank engine that certifies when parameters are *structurally* non-identifiable and names the offending combination.
 
-> **What this is:** a working simulator with 115 tests and three concrete results (below). Every rate constant is a documented placeholder, not a measurement — see [Data contract](#data-contract). No machine learning; the identifiability results are linear algebra.
+> **What this is:** a working simulator with 132 tests and four concrete results (below). Every rate constant is a documented placeholder, not a measurement — see [Data contract](#data-contract). No machine learning; the identifiability results are linear algebra.
 >
 > The `Kimi_Agent_Blueprint Verification Review/` folder contains exploratory planning documents written while scoping the project. They are working notes, not submitted or peer-reviewed work.
 
@@ -27,7 +27,7 @@ Requires Python ≥ 3.10, numpy and scipy only. CI runs the suite on Python 3.10
 python3 -m venv .venv && .venv/bin/python -m pip install -e '.[test]'
 ```
 
-Run the test suite (115 tests, ~3 s):
+Run the test suite (132 tests, ~3 s):
 
 ```bash
 .venv/bin/python -m pytest
@@ -90,6 +90,30 @@ Hore (2026) proposes that a magnetite particle amplifies the geomagnetic field a
 ```
 
 A sharp feature centred on `B₀` (3.025 mT, FWHM ≈ 1.35 mT) against a smooth standard-model response. The mechanism is a **cancellation**: at θ = 90° the dipolar field opposes the applied field, so the total collapses to `|B_app − B₀|` while the axial pair sits at `B_app + 2B₀`.
+
+### 4. An accumulated readout costs one identifiable rate per missing time gate
+
+The flavoprotein ODMR experiments do not measure a microsecond transient. Meng et al. (ref 11) report contrast building over ~0.5–1 s from long-lived states formed by "redox or (de)protonation reactions", so the measurement integrates over many excitation cycles. Modelling that as a partitioned integral of the observable gives a sharp rule:
+
+| Observable | Rank over 4 rate constants |
+|---|---|
+| Time-resolved trace (400 samples) | **4/4** |
+| Accumulated, 1 gate | **1/4** |
+| Accumulated, 2 gates | 2/4 |
+| Accumulated, 3 gates | 3/4 |
+| Accumulated, 4+ gates | 4/4 |
+
+**Rank = min(gates, parameters), exactly.** Each additional readout window buys precisely one more identifiable direction, so identifying *n* rate constants from a gated readout requires at least *n* gates. Physically these are pulsed measurements with a variable readout delay — something Meng et al. already perform.
+
+**This tightens result 1.** Making `RP_E` observable is *necessary but not sufficient* to break the H2 degeneracy:
+
+| | RP_E invisible | RP_E at 5% weight |
+|---|---|---|
+| Accumulated, 1 gate | 1/2 | **1/2 — still degenerate** |
+| Accumulated, 2 gates | 1/2 | 2/2 |
+| Time-resolved | 1/2 | 2/2 |
+
+With `RP_E` unobserved the degeneracy is structural and no readout scheme touches it — rank stays 1/2 even at 20 gates. But once `RP_E` is visible, a *fully accumulated* measurement still cannot separate `k_rec` from `k_PCET`. The falsification route needs **both** an observable PCET product **and** at least two-gate time resolution. A single steady-state number is not enough, however visible the product.
 
 ### 3. Measured dephasing erodes spin-based discrimination — but not the kinetic degeneracy
 
@@ -178,7 +202,7 @@ Every physics claim is pinned to a closed form or an independent limit, not to a
 
 The Zeno check is the strongest of these: it validates the dissipator against physics derived independently of the implementation.
 
-**115 tests.** The original 10-test pilot suite is preserved verbatim in `tests/test_pilot_radical_pair.py`, with one compatibility fix: its `getattr(np, "trapezoid", np.trapz)` shim raised `AttributeError` on numpy ≥ 2 because Python evaluates the fallback argument eagerly. It is now `np.trapezoid if hasattr(np, "trapezoid") else np.trapz`. No test logic changed.
+**132 tests.** The original 10-test pilot suite is preserved verbatim in `tests/test_pilot_radical_pair.py`, with one compatibility fix: its `getattr(np, "trapezoid", np.trapz)` shim raised `AttributeError` on numpy ≥ 2 because Python evaluates the fallback argument eagerly. It is now `np.trapezoid if hasattr(np, "trapezoid") else np.trapz`. No test logic changed.
 
 ---
 
@@ -320,11 +344,10 @@ milliseconds to seconds". Two consequences worth stating plainly:
   orders of magnitude faster than that inference. It was chosen for consistency
   with the pilot suite, not from data — as the [Data contract](#data-contract)
   requires it to be flagged.
-- A photostationary observable integrates over many excitation cycles, so it
-  cannot carry the time-resolved information the identifiability results here are
-  computed against. Whether the rates in this graph remain identifiable from an
-  accumulated readout is an open question this package can pose but does not yet
-  answer.
+- A photostationary observable integrates over many excitation cycles. This is
+  now quantified rather than merely flagged — see key result 4: rank falls to
+  min(gates, parameters), and H2's falsification route additionally requires at
+  least two readout gates.
 
 **Zero-field splitting is not modelled**, so the discriminator Meng et al. use to
 exclude a triplet-state origin — a triplet mechanism "would be expected to
