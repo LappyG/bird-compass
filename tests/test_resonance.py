@@ -124,13 +124,40 @@ def test_measured_cryptochrome_dephasing_gives_a_narrow_homogeneous_line() -> No
 
 def test_observed_linewidth_would_need_far_faster_dephasing() -> None:
     """Explaining 80 MHz homogeneously needs r_STD ~2.5e8 s^-1, 4-8x the measured
-    cryptochrome range -- evidence the observed line is inhomogeneous."""
+    cryptochrome range -- so the observed line is not dephasing-limited."""
     # Act
     required = dephasing_for_fwhm(_MAGLOV_LINEWIDTH_HZ)
 
     # Assert
     assert required == pytest.approx(2.51e8, rel=0.01)
     assert required / 6.0e7 > 4.0
+
+
+@pytest.mark.parametrize(
+    "system,linewidth_Hz",
+    [
+        ("MagLOV", 80.0e6),      # Nature 649, 1172-1179 (2026)
+        ("iLOV", 72.5e6),        # Meng et al., Nat. Biotechnol. (2026), 70-75 MHz
+        ("CraCry", 100.0e6),     # Meng et al., Nat. Biotechnol. (2026), 95-105 MHz
+    ],
+)
+def test_every_measured_flavoprotein_linewidth_exceeds_the_dephasing_bound(
+    system: str, linewidth_Hz: float
+) -> None:
+    """All three published flavoprotein ODMR linewidths sit far above the width
+    that measured singlet-triplet dephasing can account for.
+
+    Meng et al. additionally showed uniformly 15N-labelled iLOV keeps the same
+    ~70 MHz width, so nitrogen hyperfine is excluded as the dominant cause --
+    though not hyperfine in general, since 15N substitution leaves the flavin
+    proton couplings untouched.
+    """
+    # Act
+    required = dephasing_for_fwhm(linewidth_Hz)
+
+    # Assert
+    assert required > 6.0e7, f"{system} would be explicable by measured dephasing"
+    assert homogeneous_fwhm(6.0e7) < linewidth_Hz
 
 
 def test_linewidth_round_trips() -> None:

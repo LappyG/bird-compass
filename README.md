@@ -233,8 +233,23 @@ package's own STD result, `FWHM = r_STD/π`:
 | **2.51e8 (required for 80 MHz)** | **80 MHz** |
 
 Explaining an 80 MHz line homogeneously needs dephasing **4.2× faster** than the
-measured cryptochrome maximum — evidence the line is inhomogeneously broadened
-by an unresolved hyperfine envelope.
+measured cryptochrome maximum, so the observed line is **not** dephasing-limited.
+Three independent measurements sit in the same range — MagLOV ~80 MHz, iLOV
+70–75 MHz, CraCry 95–105 MHz (refs 10, 11).
+
+What broadens it is *not* settled, and one obvious candidate is excluded. Meng et
+al. produced a uniformly ¹⁵N-labelled iLOV and measured the same ~70 MHz width,
+concluding the linewidth "is not predominantly limited by interactions with ¹⁵N
+nuclear spins". That rules out **nitrogen** hyperfine specifically — note it does
+not rule out hyperfine in general, since ¹⁵N substitution leaves the flavin
+proton couplings untouched. Remaining candidates are proton hyperfine, exchange
+and dipolar coupling, or the distribution of distinct SCRP configurations the
+authors themselves propose. Their words: "At present, we do not have a definitive
+explanation for this behavior."
+
+The identifiability point is unaffected either way: whatever the mechanism, a
+linewidth this broad relative to a 0.574 MHz g-shift means the single-field
+observable cannot resolve donor identity.
 
 ### Why there is no ODMR simulator here
 
