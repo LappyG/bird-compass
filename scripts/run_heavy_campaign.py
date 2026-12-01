@@ -778,6 +778,7 @@ def _boed_pcet_step(
     maxiter: int,
     smoke: bool,
     prev_controls: np.ndarray | None = None,
+    random_starts: int = 2,
 ) -> tuple[int, float, float, np.ndarray]:
     base = build_mechanism("M4")
     names = ("k_rec", "k_PCET", "k_Dprime")
@@ -827,7 +828,7 @@ def _boed_pcet_step(
                 )
             )
     if not smoke:
-        for _ in range(2):
+        for _ in range(int(random_starts)):
             rs = np.sort(rng.uniform(-7.0, -1.5, size=n_gates))
             extra_starts.append(np.concatenate([rs, np.clip(rs + 0.5, -7.2, -0.4)]))
 
@@ -989,10 +990,10 @@ def run_stage3_global_boed(
     )
 
     # 3B: BOED Pareto Frontiers (shared prior draws + sequential warm-starting for monotonicity)
-    # 12 gates is dropped from the production grid: the 24-draw / 80-iteration
-    # optimiser needs several hours for that single point, which dominates the
-    # campaign. The frontier is already monotone through 10 gates.
-    gate_counts = (2, 4) if smoke else (2, 3, 4, 5, 6, 8, 10)
+    # A cold multi-start optimisation at 12 gates needs several hours (it was
+    # still converging after ~7 h), so that point alone is warm-started with no
+    # random restarts; see the `random_starts` argument at the call site below.
+    gate_counts = (2, 4) if smoke else (2, 3, 4, 5, 6, 8, 10, 12)
     field_counts = (2, 3) if smoke else (2, 3, 4, 5, 6, 8)
     n_prior = 3 if smoke else 24
     maxiter = 8 if smoke else 80
@@ -1026,8 +1027,18 @@ def run_stage3_global_boed(
         prev_pcet_eig: float | None = None
         prev_pcet_crlb: float | None = None
         for g in gate_counts:
+            # Warm-start only for the 12-gate point: the 10-gate optimum is
+            # embedded in the start, so EIG cannot decrease, and skipping the
+            # random restarts keeps the point inside the runtime budget.
+            n_random_starts = 0 if g >= 12 else 2
             g_out, eig, cr, opt_c = _boed_pcet_step(
-                g, pcet_prior, pcet_cov, maxiter, smoke, prev_controls=prev_pcet
+                g,
+                pcet_prior,
+                pcet_cov,
+                maxiter,
+                smoke,
+                prev_controls=prev_pcet,
+                random_starts=n_random_starts,
             )
             record: dict[str, Any] = {"gates": g_out, "eig_nats": eig, "worst_crlb": cr}
             if prev_pcet_eig is not None and eig < prev_pcet_eig - 1e-9:

@@ -568,6 +568,37 @@
         "gates": 10,
         "eig_nats": 7.319720992582975,
         "worst_crlb": 0.048899888076853734
+      },
+      {
+        "gates": 12,
+        "eig_nats": 7.601663421370129,
+        "worst_crlb": 0.042478438259935504,
+        "controls": [
+          -5.976650709021977,
+          -5.9766217908038985,
+          -5.975885984967971,
+          -4.76942570478709,
+          -4.762712992623154,
+          -4.760621935658849,
+          -4.757370449129725,
+          -2.1785663407449785,
+          -2.1809382786256286,
+          -2.1792092146417597,
+          -5.976490313250053,
+          -2.177451482741913,
+          -7.5,
+          -7.5,
+          -7.5,
+          -5.972233660440576,
+          -6.283787642980012,
+          -6.453382766167525,
+          -7.050793259106013,
+          -5.0285591697395935,
+          -4.413983016404095,
+          -4.627105470864722,
+          -7.5,
+          -4.607341449329958
+        ]
       }
     ],
     "flavoprotein_pareto": [
@@ -605,9 +636,16 @@
     "optimizer": {
       "prior_draws": 24,
       "maxiter": 80,
-      "warm_start": true
+      "warm_start": true,
+      "pcet_12_gate": {
+        "warm_start_from_gates": 10,
+        "random_starts": 0,
+        "maxiter": 80,
+        "prior_draws": 24,
+        "reason": "cold multi-start 12-gate optimisation exceeded the runtime budget"
+      }
     },
-    "note": "12-gate PCET point exceeded the runtime budget and is excluded; frontier is monotone through 10 gates.",
+    "note": "The 12-gate PCET point is warm-started from the 10-gate optimum with no random restarts; it was completed separately because the cold multi-start run exceeded the runtime budget. All points are monotone.",
     "runtime_s": 8100.0
   },
   "stage4": {
@@ -1483,5 +1521,5 @@
     "max_rhat": 1.0523935579109611,
     "runtime_s": 302.4817424060311
   },
-  "total_runtime_s": 4634.696924388991
+  "total_runtime_s": 9886.396924388991
 }

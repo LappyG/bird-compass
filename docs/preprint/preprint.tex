@@ -16,7 +16,7 @@
 \newcommand{\dd}{\mathrm{d}}
 % Placeholders for the warm-started frontier (filled from stage3_summary.json).
 \newcommand{\EIGPCETSTART}{5.04}
-\newcommand{\EIGPCETEND}{7.32}
+\newcommand{\EIGPCETEND}{7.60}
 \newcommand{\EIGFLAVOSTART}{5.44}
 \newcommand{\EIGFLAVOEND}{10.01}
 \newcommand{\EIGPCETTWO}{5.04}\newcommand{\CRLBPCTWO}{0.085}
@@ -26,7 +26,7 @@
 \newcommand{\EIGPCETSIX}{6.62}\newcommand{\CRLBPCTSIX}{0.060}
 \newcommand{\EIGPCETEIGHT}{7.02}\newcommand{\CRLBPCTEIGHT}{0.050}
 \newcommand{\EIGPCETTEN}{7.32}\newcommand{\CRLBPCTTEN}{0.049}
-\newcommand{\EIGPCETTWELVE}{--}\newcommand{\CRLBPCTTWELVE}{--}
+\newcommand{\EIGPCETTWELVE}{7.60}\newcommand{\CRLBPCTTWELVE}{0.042}
 \newcommand{\EIGFLAVOTWO}{5.44}\newcommand{\CRLBFLAVOTWO}{0.104}
 \newcommand{\EIGFLAVOTHREE}{7.63}\newcommand{\CRLBFLAVOTHREE}{0.045}
 \newcommand{\EIGFLAVOFOUR}{8.29}\newcommand{\CRLBFLAVOFOUR}{0.039}
@@ -311,7 +311,7 @@ protocol & identifiable / parameters & min.\ singular ratio\\
 
 Warm-started BOED turns this ranking into a quantitative design frontier
 (Table~\ref{tab:eig}). The PCET EIG rises from \EIGPCETSTART to \EIGPCETEND nats
-as the number of gates increases from 2 to 10, and the flavoprotein EIG rises
+as the number of gates increases from 2 to 12, and the flavoprotein EIG rises
 from \EIGFLAVOSTART to \EIGFLAVOEND nats from 2 to 8 fields. The worst-case
 Cram\'er--Rao bound falls correspondingly. Unlike the cold-started v1.0 run,
 the sequence is monotone by construction: every new design contains the previous
@@ -336,6 +336,7 @@ design size & EIG & worst CRLB & EIG & worst CRLB\\
 6 & \EIGPCETSIX & \CRLBPCTSIX & \EIGFLAVOSIX & \CRLBFLAVOSIX\\
 8 & \EIGPCETEIGHT & \CRLBPCTEIGHT & \EIGFLAVOEIGHT & \CRLBFLAVOEIGHT\\
 10 & \EIGPCETTEN & \CRLBPCTTEN & -- & --\\
+12 & \EIGPCETTWELVE & \CRLBPCTTWELVE & -- & --\\
 \bottomrule
 \end{tabular}
 \end{table}
