@@ -52,9 +52,10 @@ and a re-audit of Xu \textit{et al.} (2021)}
 \begin{abstract}
 The radical-pair model of avian magnetoreception is usually evaluated with the
 Schulten--Wolynes (SW) semiclassical approximation, which replaces the quantum
-spin dynamics by precessing classical spins. SW is exact only in limiting cases,
-yet it is rarely benchmarked against exact quantum dynamics with realistic
-hyperfine tensors. We report four bounded, reproducible results. First, using
+spin dynamics by precessing classical spins. SW is exact only in limiting cases
+and is known to be unreliable for long-lived radical pairs, but the signed error
+on the singlet yield has not been mapped across the geomagnetic range on a
+common tensor set. We report four bounded, reproducible results. First, using
 the RadicalPy flavin-anion and tryptophan-cation density-functional tensors, SW
 overestimates the singlet yield by $+5.5$ to $+6.0$ percentage points at
 \SI{50}{\micro\tesla}, by $+4.6$ to $+5.0$ points at \SI{0.5}{\milli\tesla},
@@ -195,12 +196,26 @@ points (6912-dimensional pair). At \SI{0.5}{\milli\tesla} the bias is still
 $+4.6$ to $+5.0$ points. By \SI{3}{\milli\tesla} it has changed sign
 ($-0.62$ and $-0.51$ points), and at \SI{21.6}{\milli\tesla} it is
 $-0.23$ and $-0.10$ points. The crossover lies between \SI{0.5}{\milli\tesla}
-and \SI{3}{\milli\tesla}, i.e.\ in the geomagnetic range. Truncating the
-hyperfine set also changes the answer: at \SI{3}{\milli\tesla} the
-same-nuclei SW yield is $0.4311$ whereas the full-molecule SW yield is
-$0.4196$, a difference larger than the SW--quantum bias itself. Forward-model
-error and tensor truncation are therefore comparable at the fields where the
-compass is claimed to work.
+and \SI{3}{\milli\tesla}, i.e.\ in the geomagnetic range.
+
+The existence of a low-field discrepancy is not itself new. SW is known to miss
+long-time spin correlation \cite{Manolopoulos2013}, and Wong, Benjamin and Hore
+found that the anisotropic components of the hyperfine tensors abolish the
+low-field feature that the isotropic calculation predicts for the FAD--Trp pair
+\cite{Wong2023}. What the present calculation adds is the \emph{signed} bias of
+SW against an exact quantum reference on a common tensor set across the whole
+\SI{50}{\micro\tesla}--\SI{21.6}{\milli\tesla} range, which locates the crossover
+instead of only naming the low-field regime as unreliable.
+
+Truncating the hyperfine set also changes the answer: at \SI{3}{\milli\tesla}
+the same-nuclei SW yield is $0.4311$ whereas the full-molecule SW yield is
+$0.4196$, a difference larger than the SW--quantum bias itself. Convergence with
+nucleus count is already documented --- $B_{1/2}$ stabilises only near 20 nuclei
+in the exact and semiclassical calculations of Wong \textit{et al.}
+\cite{Wong2023}, and tensor-network singlet yields converge with a 16-nucleus
+cutoff \cite{Hino2025} --- so the point is not that truncation matters, but that
+its error is comparable to the forward-model error being tested. A validation
+study that reports one without the other is not controlling for the other.
 
 \begin{table}[t]
 \centering
@@ -482,6 +497,13 @@ of electron spin motion in radicals including the effect of electron hopping,
 \bibitem{Manolopoulos2013} D.~E.~Manolopoulos and P.~J.~Hore, An improved
 semiclassical theory of radical pair recombination reactions,
 \textit{J.\ Chem.\ Phys.} \textbf{139}, 124106 (2013).
+\bibitem{Wong2023} S.~Y.~Wong, P.~Benjamin and P.~J.~Hore, Magnetic field
+effects on radical pair reactions: estimation of $B_{1/2}$ for
+flavin--tryptophan radical pairs in cryptochromes,
+\textit{Phys.\ Chem.\ Chem.\ Phys.} \textbf{25}, 975--982 (2023).
+\bibitem{Hino2025} K.~Hino, D.~S.~Frantzov, Y.~Kurashige and L.~M.~Antill,
+Introduction to modelling radical pair quantum spin dynamics with tensor
+networks, arXiv:2509.22104 (2025).
 \bibitem{Haberkorn1976} R.~Haberkorn, Density matrix description of
 spin-selective radical pair reactions, \textit{Mol.\ Phys.} \textbf{32},
 1491--1493 (1976).
