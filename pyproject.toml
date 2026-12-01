@@ -4,16 +4,33 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cry4a"
-version = "0.1.0"
-description = "Reduced radical-pair simulator for Cry4a mechanism identifiability"
+version = "1.1.0"
+description = "Reduced radical-pair simulator for Cry4a mechanism identifiability and Bayesian experimental design"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Manan Awasthi"}]
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.24", "scipy>=1.10"]
 
+[project.scripts]
+cry4a = "cry4a.simulate:main"
+cry4a-reproduce = "cry4a.reproduce:main"
+cry4a-design = "cry4a.design:main"
+
 [project.optional-dependencies]
 test = ["pytest>=7"]
+jax = ["jax>=0.4"]
+sbi = ["torch>=2.0"]
+gpu = ["torch>=2.0"]
+radicalpy = ["radicalpy>=0.1"]
+quantum = ["qbraid>=0.13"]
+full = ["jax>=0.4", "torch>=2.0", "radicalpy>=0.1"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+cry4a = ["data/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

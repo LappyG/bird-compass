@@ -21,13 +21,24 @@ import pytest
 from cry4a.hybrid import (
     HybridAmplification,
     amplification_factor,
+    b0_grid_gaussian,
+    b0_grid_lognormal,
     dipolar_field,
     local_field,
+    local_field_vector,
 )
 from cry4a.mechanisms import State, build_mechanism
 from cry4a.observables import (
     compass_contrast_vs_applied_field,
+    coupled_observable,
+    ensemble_compass_contrast_vs_applied_field,
+    ensemble_singlet_yield_vs_orientation,
+    gated_observable,
+    magnetic_field_effect,
+    rms_sharpness,
+    singlet_yield_vs_field,
     singlet_yield_vs_orientation,
+    time_resolved_b_half,
 )
 from cry4a.spin import B_EARTH
 
@@ -230,3 +241,107 @@ def test_m5_singlet_yield_stays_physical() -> None:
     # Assert
     assert np.all(yields >= 0.0)
     assert np.all(yields <= 1.0)
+
+
+def test_local_field_vector_matches_polar_and_cancels_in_xy_plane() -> None:
+    amplification = HybridAmplification(b0_T=3.0e-3)
+
+    mag_polar, dir_polar = local_field(amplification, theta_rad=0.7, applied_T=1.0e-3)
+    mag_vec, dir_vec = local_field_vector(
+        amplification, (np.sin(0.7), 0.0, np.cos(0.7)), applied_T=1.0e-3
+    )
+    assert mag_vec == pytest.approx(mag_polar, rel=1e-12)
+    assert dir_vec == pytest.approx(dir_polar, abs=1e-12)
+
+    mag_cancel, _ = local_field_vector(amplification, (0.0, 2.0, 0.0), applied_T=3.0e-3)
+    assert mag_cancel == pytest.approx(0.0, abs=1e-15)
+
+    with pytest.raises(ValueError, match="non-zero"):
+        local_field_vector(amplification, (0.0, 0.0, 0.0), applied_T=1.0e-3)
+
+
+def test_m5_singlet_yield_vs_field_and_mfe_honor_amplification() -> None:
+    m5 = build_mechanism("M5")
+    m3 = build_mechanism("M3")
+    fields = (0.0, 50e-6, 3.0e-3, 10.0e-3)
+
+    m5_axial = singlet_yield_vs_field(m5, fields, direction=(0.0, 0.0, 1.0))
+    m3_axial = singlet_yield_vs_field(m3, fields, direction=(0.0, 0.0, 1.0))
+    assert np.abs(m5_axial - m3_axial).max() > 1e-2
+    assert magnetic_field_effect(m5) != pytest.approx(magnetic_field_effect(m3), abs=1e-5)
+
+    m5_equatorial = singlet_yield_vs_field(m5, fields, direction=(1.0, 0.0, 0.0))
+    expected_equatorial = np.array(
+        [singlet_yield_vs_orientation(m5, (np.pi / 2,), applied_T=f)[0] for f in fields]
+    )
+    assert m5_equatorial == pytest.approx(expected_equatorial, abs=1e-12)
+
+
+def test_m5_field_yield_and_mfe_reduce_to_m3_when_amplification_vanishes() -> None:
+    collapsed = build_mechanism("M5", amplification=HybridAmplification(b0_T=0.0))
+    m3 = build_mechanism("M3")
+    fields = (0.0, 10e-6, 50e-6, 1.0e-3)
+
+    assert np.abs(
+        singlet_yield_vs_field(collapsed, fields) - singlet_yield_vs_field(m3, fields)
+    ).max() < 1e-12
+    assert abs(magnetic_field_effect(collapsed) - magnetic_field_effect(m3)) < 1e-12
+
+
+def test_b0_ensemble_averaging_matches_single_geometry_and_blunts_peak() -> None:
+    m5 = build_mechanism("M5")
+    fields = np.linspace(1.0e-3, 10.0e-3, 19)
+    thetas = np.linspace(0.0, np.pi, 7)
+
+    b0_exact, w_exact = b0_grid_gaussian(3.0e-3, 0.0)
+    assert b0_exact == pytest.approx([3.0e-3])
+    assert w_exact == pytest.approx([1.0])
+
+    assert ensemble_singlet_yield_vs_orientation(
+        m5, thetas, b0_exact, w_exact
+    ) == pytest.approx(singlet_yield_vs_orientation(m5, thetas), abs=1e-12)
+    assert ensemble_compass_contrast_vs_applied_field(
+        m5, fields, b0_exact, w_exact
+    ) == pytest.approx(compass_contrast_vs_applied_field(m5, fields), abs=1e-12)
+
+    b0_broad, w_broad = b0_grid_gaussian(3.0e-3, 1.5e-3, n_points=15)
+    assert np.sum(w_broad) == pytest.approx(1.0, abs=1e-12)
+    sharp_curve = compass_contrast_vs_applied_field(m5, fields)
+    broad_curve = ensemble_compass_contrast_vs_applied_field(
+        m5, fields, b0_broad, w_broad
+    )
+    assert _sharpness(broad_curve) < _sharpness(sharp_curve)
+
+
+def test_lognormal_b0_grid_rms_sharpness_custom_gates_and_coupled_observable() -> None:
+    grid, weights = b0_grid_lognormal(3.0e-3, 0.25, n_points=25)
+    assert np.all(grid > 0.0)
+    assert np.sum(weights) == pytest.approx(1.0, abs=1e-12)
+    # Skewed right tail relative to median.
+    assert np.sum(grid * weights) > 3.0e-3
+
+    # rms_sharpness stays bounded and finite even when values cross zero near median.
+    zero_median_curve = np.array([1.0, 0.0, 0.0, 0.0, -0.5])
+    assert rms_sharpness(zero_median_curve) == pytest.approx(
+        1.0 / np.sqrt(1.25 / 5.0), rel=1e-12
+    )
+    assert rms_sharpness(np.zeros(4)) == 0.0
+
+    # Custom non-uniform gate edges summing over full window match 1-gate integral.
+    m4 = build_mechanism("M4")
+    times = np.linspace(0.0, 2.0e-6, 201)
+    total_int = gated_observable(m4, times, 1)[0]
+    custom = gated_observable(m4, times, [0.0, 1.5e-7, 6.0e-7, 2.0e-6])
+    assert custom.shape == (3,)
+    assert np.sum(custom) == pytest.approx(total_int, rel=1e-6)
+
+    # Coupled observable & time-resolved B_1/2(t).
+    m3 = build_mechanism("M3")
+    short_times = np.linspace(0.0, 1.0e-6, 41)
+    sweep = np.array([0.0, 50e-6, 500e-6, 2e-3, 5e-3])
+    coupled = coupled_observable(m3, short_times, sweep)
+    assert coupled.shape == (sweep.size, short_times.size)
+    assert np.all(np.isfinite(coupled))
+    b_half = time_resolved_b_half(sweep, coupled)
+    assert b_half.shape == (short_times.size,)
+    assert np.any(np.isfinite(b_half))

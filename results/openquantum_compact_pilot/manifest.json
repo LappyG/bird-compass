@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "model": "coherent synthetic radical pair, two electrons and one spin-1/2 nucleus",
+  "qubits": {
+    "electron_1": 0,
+    "electron_2": 1,
+    "nucleus": 2
+  },
+  "field_direction": [
+    0,
+    0,
+    1
+  ],
+  "electron_gyromagnetic_ratio_rad_s_T": 176085963000.0,
+  "hyperfine_rad_s": [
+    [
+      17600000.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      17600000.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      88000000.0
+    ]
+  ],
+  "nuclear_basis_weights": [
+    0.5,
+    0.5
+  ],
+  "singlet_outcome": "00",
+  "decomposition": "compact three-CNOT electron\u2013nucleus propagator",
+  "circuits": {
+    "control_singlet": {
+      "control": true,
+      "reference_p_singlet": 1.0,
+      "ideal_counts_probabilities": {
+        "00": 0.9999999999999996,
+        "01": 5.004680467665246e-34,
+        "10": 0.0,
+        "11": 0.0
+      },
+      "logical_depth_before_measurement": 6,
+      "logical_cx_count": 2,
+      "qasm_sha256": "a19b128fd6c80ff02f42de7dc175507e3eb463c842a20d6c0c16b8f08e5d32de"
+    },
+    "control_triplet": {
+      "control": true,
+      "reference_p_singlet": 0.0,
+      "ideal_counts_probabilities": {
+        "00": 5.004680467665246e-34,
+        "01": 0.9999999999999996,
+        "10": 0.0,
+        "11": 0.0
+      },
+      "logical_depth_before_measurement": 7,
+      "logical_cx_count": 2,
+      "qasm_sha256": "ee8863c9da67ae3a23bec550e93c056f0392deb6875cc0a7eae31f2962f50b8e"
+    },
+    "f0_t0_n0": {
+      "field_uT": 0.0,
+      "time_us": 0.35,
+      "nucleus": 0,
+      "reference_p_singlet": 0.9746257354547216,
+      "ideal_counts_probabilities": {
+        "00": 0.974625735454722,
+        "01": 0.023479834480556662,
+        "10": 0.000947215032360399,
+        "11": 0.0009472150323604008
+      },
+      "logical_depth_before_measurement": 15,
+      "logical_cx_count": 5,
+      "qasm_sha256": "b1a9a310a699b6294ce41f99e15191f98a862d336400deee63a58c2d1573bbb5"
+    },
+    "f0_t0_n1": {
+      "field_uT": 0.0,
+      "time_us": 0.35,
+      "nucleus": 1,
+      "reference_p_singlet": 0.9746257354547216,
+      "ideal_counts_probabilities": {
+        "00": 0.974625735454722,
+        "01": 0.023479834480556586,
+        "10": 0.0009472150323603961,
+        "11": 0.0009472150323603982
+      },
+      "logical_depth_before_measurement": 15,
+      "logical_cx_count": 5,
+      "qasm_sha256": "69c0869781aaa52041159e3fdde028d0e8780d87d2a6676cea25fa4a788d22bf"
+    },
+    "f1_t0_n0": {
+      "field_uT": 50.0,
+      "time_us": 0.35,
+      "nucleus": 0,
+      "reference_p_singlet": 0.4153597404759538,
+      "ideal_counts_probabilities": {
+        "00": 0.4153597404759526,
+        "01": 0.5491957124507719,
+        "10": 0.017722273536637054,
+        "11": 0.017722273536637054
+      },
+      "logical_depth_before_measurement": 15,
+      "logical_cx_count": 5,
+      "qasm_sha256": "6210ac13e6b07730908a0c6d679dd9621f2bc10b3fbc8dd2723405402a09bc44"
+    },
+    "f1_t0_n1": {
+      "field_uT": 50.0,
+      "time_us": 0.35,
+      "nucleus": 1,
+      "reference_p_singlet": 0.7033906498266446,
+      "ideal_counts_probabilities": {
+        "00": 0.7033906498266442,
+        "01": 0.2611648031000804,
+        "10": 0.01772227353663706,
+        "11": 0.01772227353663706
+      },
+      "logical_depth_before_measurement": 15,
+      "logical_cx_count": 5,
+      "qasm_sha256": "1cc4bb11efb7fa6a18b08a0656d78b6d154c204349cf79d16172e9f95b278d72"
+    }
+  }
+}

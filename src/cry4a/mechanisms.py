@@ -122,6 +122,29 @@ class MechanismConfig:
         return self.pairs[self.states.index(state)]
 
 
+def sync_pair_rates(config: MechanismConfig) -> MechanismConfig:
+    """Return a copy of `config` whose symmetric pair recombination rates match `config.rates`.
+
+    For each state with a positive loss rate in `KineticRates` (k_C, k_rec,
+    k_Dprime, k_E), updates `pair.k_singlet` and `pair.k_triplet` when they are
+    equal, preventing silent drift between kinetic and spin layers.
+    """
+    from dataclasses import replace
+
+    loss_map = dict(_LOSSES)
+    updated_pairs = []
+    for state, pair in zip(config.states, config.pairs):
+        rate_attr = loss_map[state]
+        k_loss = getattr(config.rates, rate_attr)
+        if k_loss > 0.0 and pair.k_singlet == pair.k_triplet:
+            updated_pairs.append(
+                replace(pair, k_singlet=k_loss, k_triplet=k_loss)
+            )
+        else:
+            updated_pairs.append(pair)
+    return replace(config, pairs=tuple(updated_pairs))
+
+
 _TRANSITIONS: tuple[tuple[State, State, str], ...] = (
     (State.C, State.D, "k_CD"),
     (State.D, State.C, "k_DC"),

@@ -1,0 +1,29 @@
+{
+ "set": "real_dim6912",
+ "fad": [
+  "N5",
+  "N10",
+  "H25",
+  "H24",
+  "H26"
+ ],
+ "trp": [
+  "Hbeta1",
+  "H1",
+  "H4",
+  "N1"
+ ],
+ "dim": 6912,
+ "B_T": 0.0005,
+ "sse": 0.291885500673043,
+ "sse_se_sampling": 2.5578768060585673e-06,
+ "sw_same_nuclei": 0.3417862377691572,
+ "sw_bias": 0.0499007370961142,
+ "sw_full_molecule_27nuclei": 0.3394008551052595,
+ "systematic_timestep_est": 1.5e-05,
+ "ntraj": 2048,
+ "seeds": 2,
+ "build_s": 1.6595866680145264,
+ "peak_gpu_gb": 11.482041344,
+ "note": "single field direction (z); hfc from RadicalPy DB, mT*1e-3*GAMMA_E -> rad/s"
+}

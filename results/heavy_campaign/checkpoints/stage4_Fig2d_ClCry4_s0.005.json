@@ -1,0 +1,26 @@
+{
+  "dataset_key": "Fig2d:ClCry4",
+  "y_unit": "mfe_percent",
+  "rel_noise_floor": 0.005,
+  "noise_std": 0.5,
+  "rhat": [
+    1.01112352393701,
+    1.0013133726453034
+  ],
+  "total_ess": [
+    837.8495471257164,
+    2152.255904053523
+  ],
+  "mean_acceptance": 0.38168749999999996,
+  "b_half_mean_mT": 15.645563150260724,
+  "b_half_std_mT": 7.8383545596809805,
+  "b_half_ci95_mT": [
+    1.8899082124039135,
+    32.14921851418072
+  ],
+  "profile_b_half_identifiable": false,
+  "profile_b_half_ci_mT": [
+    -Infinity,
+    Infinity
+  ]
+}

@@ -9,5 +9,5 @@ Nothing is re-exported here: importing cry4a.simulate from this file would make
 ``python -m cry4a.simulate`` execute the module twice.
 """
 
-__version__ = "0.1.0"
+__version__ = "1.1.0"
 __all__ = ["__version__"]

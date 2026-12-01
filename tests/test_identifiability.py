@@ -12,9 +12,11 @@ import pytest
 from cry4a.identifiability import (
     DEGENERACY_TOLERANCE,
     analyze_mechanism,
+    analyze_mechanism_fisher,
     finite_difference_jacobian,
 )
 from cry4a.mechanisms import build_mechanism
+from cry4a.observables import gated_observable
 
 TIMES = np.linspace(0.0, 2.0e-6, 400)
 D_LOSS_PARAMETERS = ("k_rec", "k_PCET")
@@ -143,3 +145,56 @@ def test_report_lists_parameter_names_in_order() -> None:
 def test_unknown_parameter_name_is_rejected() -> None:
     with pytest.raises(ValueError, match="Unknown parameter"):
         analyze_mechanism(build_mechanism("M4"), ("k_nonexistent",), TIMES)
+
+
+def test_analyze_mechanism_supports_log_space_and_custom_observable() -> None:
+    visible = _m4_with_visible_e(0.05)
+
+    one_gate = analyze_mechanism(
+        visible,
+        D_LOSS_PARAMETERS,
+        TIMES,
+        log_space=True,
+        observable=lambda cfg, t: gated_observable(cfg, t, gates=1),
+    )
+    two_gates = analyze_mechanism(
+        visible,
+        D_LOSS_PARAMETERS,
+        TIMES,
+        log_space=True,
+        observable=lambda cfg, t: gated_observable(cfg, t, gates=2),
+    )
+    assert one_gate.rank == 1
+    assert two_gates.rank == 2
+
+
+def test_analyze_mechanism_fisher_bounds_pcet_branch_when_gated_and_visible() -> None:
+    invisible = build_mechanism("M4")
+    visible = _m4_with_visible_e(0.05)
+
+    fisher_invisible = analyze_mechanism_fisher(
+        invisible, D_LOSS_PARAMETERS, TIMES, noise_std=1e-3, log_space=True
+    )
+    assert fisher_invisible.is_degenerate
+    assert np.all(np.isinf(fisher_invisible.cramer_rao_std))
+
+    fisher_visible = analyze_mechanism_fisher(
+        visible,
+        D_LOSS_PARAMETERS,
+        TIMES,
+        noise_std=1e-3,
+        log_space=True,
+        observable=lambda cfg, t: gated_observable(cfg, t, gates=2),
+    )
+    assert fisher_visible.rank == 2
+    assert np.all(np.isfinite(fisher_visible.cramer_rao_std))
+
+
+def test_analyze_mechanism_rejects_complex_step_method() -> None:
+    config = build_mechanism("M4")
+    with pytest.raises(ValueError, match="finite_difference"):
+        analyze_mechanism(config, D_LOSS_PARAMETERS, TIMES, method="complex_step")
+    with pytest.raises(ValueError, match="finite_difference"):
+        analyze_mechanism_fisher(
+            config, D_LOSS_PARAMETERS, TIMES, method="complex_step"
+        )

@@ -1,0 +1,169 @@
+{
+  "source": "local Qiskit noiseless simulation of the exported OpenQASM 3 circuits",
+  "qiskit_version": "2.6.2",
+  "qasm_import_version": "0.6.0",
+  "manifest_sha256": "f780192f3c2db3c11ee8e6785ed8e51ef8c31be185c62d11c74168f0a07fecc8",
+  "shots_per_circuit": 1000,
+  "per_circuit_seed_base": 20261130,
+  "max_absolute_probability_difference": 2.220446049250313e-16,
+  "ideal_probabilities": {
+    "control_singlet": {
+      "00": 0.9999999999999996,
+      "01": 5.004680467665246e-34,
+      "10": 0.0,
+      "11": 0.0
+    },
+    "control_triplet": {
+      "00": 5.004680467665246e-34,
+      "01": 0.9999999999999996,
+      "10": 0.0,
+      "11": 0.0
+    },
+    "f0_t0_n0": {
+      "00": 0.9746257354547222,
+      "01": 0.023479834480556638,
+      "10": 0.0009472150323603984,
+      "11": 0.0009472150323603984
+    },
+    "f0_t0_n1": {
+      "00": 0.9746257354547222,
+      "01": 0.02347983448055662,
+      "10": 0.000947215032360398,
+      "11": 0.0009472150323603982
+    },
+    "f1_t0_n0": {
+      "00": 0.41535974047595303,
+      "01": 0.549195712450772,
+      "10": 0.017722273536637082,
+      "11": 0.017722273536637082
+    },
+    "f1_t0_n1": {
+      "00": 0.703390649826645,
+      "01": 0.2611648031000804,
+      "10": 0.017722273536637082,
+      "11": 0.017722273536637082
+    }
+  },
+  "simulated_counts": {
+    "control_singlet": {
+      "00": 1000
+    },
+    "control_triplet": {
+      "01": 1000
+    },
+    "f0_t0_n0": {
+      "00": 967,
+      "01": 30,
+      "10": 1,
+      "11": 2
+    },
+    "f0_t0_n1": {
+      "00": 972,
+      "01": 25,
+      "11": 3
+    },
+    "f1_t0_n0": {
+      "00": 407,
+      "01": 550,
+      "10": 25,
+      "11": 18
+    },
+    "f1_t0_n1": {
+      "00": 719,
+      "01": 251,
+      "10": 16,
+      "11": 14
+    }
+  },
+  "controls": [
+    {
+      "circuit": "control_singlet",
+      "shots": 1000,
+      "p_singlet": 1.0,
+      "reference_p_singlet": 1.0,
+      "shot_interval_95": [
+        0.996173241514445,
+        1.0
+      ]
+    },
+    {
+      "circuit": "control_triplet",
+      "shots": 1000,
+      "p_singlet": 0.0,
+      "reference_p_singlet": 0.0,
+      "shot_interval_95": [
+        0.0,
+        0.0038267584855551213
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "field_uT": 0.0,
+      "time_us": 0.35,
+      "p_singlet": 0.9695,
+      "reference_p_singlet": 0.9746257354547216,
+      "hardware_minus_reference": -0.005125735454721614,
+      "shot_interval_95_approx": [
+        0.9547810605114502,
+        0.9795250917156528
+      ],
+      "nuclear_strata": [
+        {
+          "circuit": "f0_t0_n0",
+          "shots": 1000,
+          "p_singlet": 0.967,
+          "reference_p_singlet": 0.9746257354547216,
+          "shot_interval_97_5": [
+            0.9518216876567313,
+            0.9775094584349772
+          ]
+        },
+        {
+          "circuit": "f0_t0_n1",
+          "shots": 1000,
+          "p_singlet": 0.972,
+          "reference_p_singlet": 0.9746257354547216,
+          "shot_interval_97_5": [
+            0.9577404333661692,
+            0.9815407249963284
+          ]
+        }
+      ]
+    },
+    {
+      "field_uT": 50.0,
+      "time_us": 0.35,
+      "p_singlet": 0.563,
+      "reference_p_singlet": 0.5593751951512992,
+      "hardware_minus_reference": 0.003624804848700758,
+      "shot_interval_95_approx": [
+        0.5294172064384003,
+        0.5959529481735432
+      ],
+      "nuclear_strata": [
+        {
+          "circuit": "f1_t0_n0",
+          "shots": 1000,
+          "p_singlet": 0.407,
+          "reference_p_singlet": 0.4153597404759538,
+          "shot_interval_97_5": [
+            0.37272765855765994,
+            0.44220211320566144
+          ]
+        },
+        {
+          "circuit": "f1_t0_n1",
+          "shots": 1000,
+          "p_singlet": 0.719,
+          "reference_p_singlet": 0.7033906498266446,
+          "shot_interval_97_5": [
+            0.6861067543191407,
+            0.7497037831414249
+          ]
+        }
+      ]
+    }
+  ],
+  "incomplete": []
+}

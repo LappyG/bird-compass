@@ -1,0 +1,507 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{siunitx}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{2pt}
+
+\newcommand{\Bhalf}{B_{1/2}}
+\newcommand{\EIG}{\mathrm{EIG}}
+\newcommand{\dd}{\mathrm{d}}
+% Placeholders for the warm-started frontier (filled from stage3_summary.json).
+\newcommand{\EIGPCETSTART}{5.04}
+\newcommand{\EIGPCETEND}{7.32}
+\newcommand{\EIGFLAVOSTART}{5.44}
+\newcommand{\EIGFLAVOEND}{10.01}
+\newcommand{\EIGPCETTWO}{5.04}\newcommand{\CRLBPCTWO}{0.085}
+\newcommand{\EIGPCETTHREE}{5.68}\newcommand{\CRLBPCTHREE}{0.085}
+\newcommand{\EIGPCETFOUR}{6.03}\newcommand{\CRLBPCTFOUR}{0.063}
+\newcommand{\EIGPCETFIVE}{6.35}\newcommand{\CRLBPCTFIVE}{0.061}
+\newcommand{\EIGPCETSIX}{6.62}\newcommand{\CRLBPCTSIX}{0.060}
+\newcommand{\EIGPCETEIGHT}{7.02}\newcommand{\CRLBPCTEIGHT}{0.050}
+\newcommand{\EIGPCETTEN}{7.32}\newcommand{\CRLBPCTTEN}{0.049}
+\newcommand{\EIGPCETTWELVE}{--}\newcommand{\CRLBPCTTWELVE}{--}
+\newcommand{\EIGFLAVOTWO}{5.44}\newcommand{\CRLBFLAVOTWO}{0.104}
+\newcommand{\EIGFLAVOTHREE}{7.63}\newcommand{\CRLBFLAVOTHREE}{0.045}
+\newcommand{\EIGFLAVOFOUR}{8.29}\newcommand{\CRLBFLAVOFOUR}{0.039}
+\newcommand{\EIGFLAVOFIVE}{8.63}\newcommand{\CRLBFLAVOFIVE}{0.035}
+\newcommand{\EIGFLAVOSIX}{9.41}\newcommand{\CRLBFLAVOSIX}{0.034}
+\newcommand{\EIGFLAVOEIGHT}{10.01}\newcommand{\CRLBFLAVOEIGHT}{0.030}
+\newcommand{\WTpHSeven}{6.36}
+\newcommand{\PHpHEightFactor}{4.4}
+
+\title{\bfseries When does the Schulten--Wolynes approximation\\[1pt]
+fail for cryptochrome magnetoreception?\\[1pt]
+Real-tensor benchmarks,\\[1pt]
+hybrid-compass identifiability,\\[1pt]
+and a re-audit of Xu \textit{et al.} (2021)}
+\author{Manan Awasthi\\
+\small Independent researcher\\
+\small \texttt{github.com/LappyG/bird-compass}}
+\date{1 December 2026 \quad (preprint v1.1.0)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The radical-pair model of avian magnetoreception is usually evaluated with the
+Schulten--Wolynes (SW) semiclassical approximation, which replaces the quantum
+spin dynamics by precessing classical spins. SW is exact only in limiting cases,
+yet it is rarely benchmarked against exact quantum dynamics with realistic
+hyperfine tensors. We report four bounded, reproducible results. First, using
+the RadicalPy flavin-anion and tryptophan-cation density-functional tensors, SW
+overestimates the singlet yield by $+5.5$ to $+6.0$ percentage points at
+\SI{50}{\micro\tesla}, by $+4.6$ to $+5.0$ points at \SI{0.5}{\milli\tesla},
+and crosses zero between \SI{0.5}{\milli\tesla} and \SI{3}{\milli\tesla}; the
+sign of the error therefore reverses exactly where the magnetic compass is
+believed to operate. Second, a 6250-point disorder map of a three-nucleus
+hybrid-compass model shows that adding a magnetite-like fluctuating field
+improves the peak response in only $13.2\%$ of the parameter space, and reduces
+the RMS response in $67.4\%$; a focused 48-dimensional real-tensor slice instead
+finds peak gains in $100\%$ of tested disorder combinations (median M5/M3
+$=3.85$), showing that the benefit is tensor- and metric-dependent. Third, a
+global identifiability sweep confirms that the kinetic scheme is structurally
+sloppy, and we show that the $k_{\rm rec}$--$k_{\rm PCET}$ degeneracy is broken
+by a $3T\times \mathrm{H_2O/D_2O}$ protocol: five of five parameters become
+identifiable, versus one of two for a single temperature. Warm-started Bayesian
+optimal experimental design then produces a monotone information--cost
+frontier. Fourth, re-fitting the published Xu \textit{et al.} field sweeps with
+per-point standard errors digitised from their Fig.~2 gives
+$\Bhalf = 5.6\pm2.0$~mT (ErCry4 WT pH~7), $5.8\pm2.6$~mT (pH~8),
+$4.57\pm0.25$~mT (WDF) and $14.7\pm2.9$~mT (AtCry1), consistent with the
+published $4.9\pm1.6$ and $14.3\pm1.7$~mT. All code, data and checkpoints are
+released as \texttt{cry4a} v1.1.0.
+\end{abstract}
+
+\section{Introduction}
+
+Cryptochrome 4 (Cry4) is the leading candidate for the light-dependent magnetic
+compass of migratory birds \cite{Xu2021}. The accepted physical mechanism is a
+photochemically generated radical pair whose singlet--triplet interconversion is
+modulated by the geomagnetic field, changing the yield of a signalling state
+\cite{Ritz2000}. The canonical theoretical tool is the Schulten--Wolynes (SW)
+approximation \cite{Schulten1978}, which replaces the quantum pair by classical
+spins precessing in local hyperfine fields. SW is computationally cheap and
+captures the low-field sensitivity, but it is not exact: it neglects quantum
+coherences and long-time spin correlations \cite{Manolopoulos2013}. Exact
+quantum propagation scales exponentially with the number of nuclei, so the
+practical question is not whether SW is exact but where it fails, and whether
+the failure matters for the observables used to infer the mechanism.
+
+Here we address that question with a deliberately bounded set of experiments.
+We use real density-functional hyperfine tensors for flavin and tryptophan, an
+exact quantum reference at dimensions up to 6912, and a hybrid-compass model in
+which a magnetite particle supplies a fluctuating local field. We then turn
+from forward modelling to inverse problems: which kinetic parameters can be
+identified from realistic observables, which experiments break the degeneracies,
+and what the published Xu \textit{et al.} data actually constrain. The
+motivation is methodological. Claims that a particular radical-pair mechanism
+is or is not consistent with a data set depend on forward-model error,
+parameter identifiability and the noise model; all three are often left
+implicit.
+
+Our four results are:
+(i) a real-tensor SW-versus-exact crossover at sub-millitesla fields;
+(ii) a disorder map showing that hybrid amplification is not universally
+beneficial, plus a real-tensor slice where it is;
+(iii) an identifiability analysis that explains why temperature sweeps alone
+cannot separate recombination from PCET, and a design that can;
+(iv) a re-analysis of Xu \textit{et al.} using the published per-point standard
+errors rather than an assumed flat noise floor.
+
+\section{Models and methods}
+
+\subsection{Radical-pair dynamics}
+The pair Hamiltonian is
+\begin{equation}
+H = \mu_B \mathbf{B}\cdot(g_1\mathbf{S}_1+g_2\mathbf{S}_2)
+ + \sum_i \mathbf{S}_1\!\cdot\!\mathbf{A}_i\mathbf{I}_i
+ + \sum_j \mathbf{S}_2\!\cdot\!\mathbf{A}_j\mathbf{I}_j
+ + J\,\mathbf{S}_1\!\cdot\!\mathbf{S}_2
+ + D\left(S_{1z}S_{2z}-\tfrac13\mathbf{S}_1\!\cdot\!\mathbf{S}_2\right),
+\end{equation}
+where $\mathbf{A}_i$ are hyperfine tensors and $J$, $D$ the exchange and
+dipolar couplings. The density matrix obeys
+$\dot\rho = -i[H,\rho] + \mathcal{D}[\rho] - \tfrac12\{k_S P_S+k_T P_T,\rho\}$,
+with Haberkorn recombination \cite{Haberkorn1976} and, optionally, $T_1/T_2$
+and singlet--triplet dephasing. The singlet yield is
+$\Phi_S=k_S\int_0^\infty \mathrm{Tr}[P_S\rho(t)]\,\dd t$, evaluated exactly as
+$-k_S\,\mathrm{Tr}[P_S\mathcal{L}^{-1}\rho(0)]$ when the Liouvillian
+$\mathcal{L}$ is invertible.
+
+For the exact quantum reference at large nuclear dimensions we use a
+GPU-accelerated stochastic Schr\"odinger equation (SSE) with 2048 trajectories
+per point. At the dimensions used here ($N\le 12$ synthetic, up to 6912 real)
+SSE agrees with direct propagation to within sampling error. SW uses the
+standard semiclassical singlet yield with the same hyperfine couplings.
+
+\subsection{Hybrid-compass model (M5)}
+Model M3 is a conventional radical pair. Model M5 adds a magnetite-like
+environment: the applied field is augmented by a local field of magnitude $B_0$
+drawn from a log-normal distribution and a direction drawn from an angular
+Gaussian of width $\sigma_\theta$, representing a disordered nanoparticle
+ensemble. For each disorder realisation we compute the singlet-yield difference
+between the axial and equatorial orientations,
+$\Delta\Phi=\Phi_S(\mathbf{B}_{\rm ax})-\Phi_S(\mathbf{B}_{\rm eq})$, and form
+the ensemble average. We report the ratio of the M5 peak (or RMS) response to
+the M3 response at the same field, so that values above one indicate
+amplification.
+
+\subsection{Bayesian optimal experimental design}
+For a design $\xi$ and parameters $\theta$, the expected information gain is
+\begin{equation}
+\EIG(\xi)=\mathbb{E}_{p(y|\xi)}
+\!\left[\log\frac{p(y|\theta,\xi)}{p(y|\xi)}\right],
+\end{equation}
+estimated by a nested Monte Carlo average over the prior and the likelihood.
+Sequential designs are built greedily: at each design size the optimiser is
+warm-started from the previous optimum with the new control duplicated. Because
+the duplicated control is feasible, the achievable EIG cannot decrease; this
+removes the non-monotonicity seen in cold-started runs and provides a
+model-free check on the optimiser.
+
+\subsection{Inference and model comparison}
+For the Xu field sweeps we fit a two-parameter phenomenological MARY curve
+\begin{equation}
+\Delta A(B)=A\,\frac{B^2}{B^2+\Bhalf^2},
+\end{equation}
+with a Gaussian likelihood, four MCMC chains of 16000 steps (4000 burn-in),
+split-$\hat R$ convergence, and a one-dimensional profile likelihood for
+$\Bhalf$. The noise is either a flat relative floor or the published per-point
+standard error of the mean. The Xu source-data workbook contains means only;
+we therefore digitised the Fig.~2a,b error bars from the published image,
+with an estimated quantisation of $\pm0.04$ percentage points and the zero-field
+normalisation point fixed to zero. The extraction script is included in the
+repository.
+
+\section{Results}
+
+\subsection{SW is accurate at high field and biased at low field}
+Table~\ref{tab:sw} and Fig.~\ref{fig:sw} summarise the forward-model benchmark.
+For the synthetic pair, SW bias is largest at \SI{50}{\micro\tesla}
+($+2.0$ to $+5.8$ points for $N\le12$) and falls below one percentage point by
+\SI{3}{\milli\tesla}. The bias is non-monotonic in $N$, so increasing the number
+of nuclei does not by itself cure the approximation.
+
+With real RadicalPy tensors the pattern is sharper. At \SI{50}{\micro\tesla} SW
+overestimates the yield by $5.48$ points (3456-dimensional pair) and $5.95$
+points (6912-dimensional pair). At \SI{0.5}{\milli\tesla} the bias is still
+$+4.6$ to $+5.0$ points. By \SI{3}{\milli\tesla} it has changed sign
+($-0.62$ and $-0.51$ points), and at \SI{21.6}{\milli\tesla} it is
+$-0.23$ and $-0.10$ points. The crossover lies between \SI{0.5}{\milli\tesla}
+and \SI{3}{\milli\tesla}, i.e.\ in the geomagnetic range. Truncating the
+hyperfine set also changes the answer: at \SI{3}{\milli\tesla} the
+same-nuclei SW yield is $0.4311$ whereas the full-molecule SW yield is
+$0.4196$, a difference larger than the SW--quantum bias itself. Forward-model
+error and tensor truncation are therefore comparable at the fields where the
+compass is claimed to work.
+
+\begin{table}[t]
+\centering
+\small
+\caption{SW bias (SW minus exact quantum singlet yield, percentage points) for
+the synthetic pair and for real FAD/Trp tensors. Real-tensor values use the
+same nuclei for SW and SSE; the full-molecule SW column uses all 27 database
+nuclei.}
+\label{tab:sw}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{4}{c}{applied field} \\
+\cmidrule(lr){2-5}
+system & \SI{50}{\micro\tesla} & \SI{0.5}{\milli\tesla} & \SI{3}{\milli\tesla} & \SI{21.6}{\milli\tesla}\\
+\midrule
+synthetic, $N=10$ & $+3.35$ & -- & $+0.06$ & $+0.06$\\
+real, dim 3456 & $+5.48$ & $+4.64$ & $-0.62$ & $-0.23$\\
+real, dim 6912 & $+5.95$ & $+4.99$ & $-0.51$ & $-0.10$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_sw_bias.pdf}
+\caption{(a) SW bias for real FAD/Trp hyperfine tensors. The sign reverses
+between \SI{0.5}{\milli\tesla} and \SI{3}{\milli\tesla}. (b) SW bias for the
+synthetic pair as a function of the number of coupled nuclei, with an exact
+quantum reference. The low-field bias is non-monotonic in $N$.}
+\label{fig:sw}
+\end{figure}
+
+\subsection{Hybrid amplification depends on the metric and the tensor set}
+The 6250-point Stage~2 grid spans $25$ dephasing rates, $25$ local-field widths
+and $10$ angular disorder widths for a three-nucleus pair. The peak M5/M3 ratio
+is below one in $86.8\%$ of points (range $0.14$--$3.64$); the RMS ratio is
+below one in $67.4\%$. Thus hybrid amplification is a minority effect: it
+requires simultaneously small dephasing, a narrow local-field distribution and
+weak angular disorder. Even where the ratio exceeds one, the minimum
+signal-to-noise ratio needed for a $3\sigma$ detection never exceeds $1000$ in
+this grid and has median $10.1$, so the effect is not automatically
+astronomically detectable.
+
+The picture changes when real tensors are used. A focused 48-dimensional slice
+(FAD N5/H25, Trp H$\beta_1$; four dephasing rates, three local-field widths, two
+angular widths, four fields) gives a peak M5/M3 ratio above one in $100\%$ of
+24 disorder combinations, with median $3.85$ and range $2.47$--$4.09$. The RMS
+ratio is still below one in $70.8\%$ of the same combinations. The real-tensor
+pair therefore has a larger coherent peak but a sharper, more easily washed-out
+lineshape: whether M5 ``helps'' depends on whether the experiment measures a
+peak amplitude or an RMS contrast. This is a warning against quoting a single
+amplification number without specifying the observable.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_m5_map.pdf}
+\caption{M5/M3 response ratio on the Stage~2 disorder grid for the synthetic
+three-nucleus pair. (a) Peak ratio at zero angular disorder. (b) RMS ratio at
+maximal angular disorder. The contour marks ratio $=1$; blue denotes
+suppression.}
+\label{fig:m5}
+\end{figure}
+
+\subsection{Kinetic sloppiness and a protocol that breaks it}
+A 1024-point Halton sweep over six kinetic rates, each spanning six orders of
+magnitude, never reaches full rank except in $1.76\%$ of points (18/1024); the
+minimum rank is three and the median smallest singular-value ratio is
+$9.4\times10^{-18}$. The kinetic scheme is therefore structurally sloppy over
+most of the plausible space.
+
+The important degeneracy for mechanism discrimination is between recombination
+($k_{\rm rec}$) and PCET ($k_{\rm PCET}$). We computed the rank of the
+log-sensitivity matrix for candidate protocols (Table~\ref{tab:kie}). A single
+temperature identifies one of two rates (smallest singular-value ratio
+$2\times10^{-16}$). Two temperatures with distinct Arrhenius barriers identify
+both (ratio $0.10$), but two temperatures with equal barriers do not
+($2\times10^{-16}$). With unknown barriers, three temperatures identify three
+of four parameters; the fourth direction remains degenerate
+(ratio $1.1\times10^{-11}$).
+
+A solvent isotope series breaks the degeneracy. With the kinetic isotope effect
+fixed, two temperatures $\times$ $\mathrm{H_2O/D_2O}$ identify all four
+parameters (ratio $5.3\times10^{-2}$). With the KIE unknown, three temperatures
+$\times$ $\mathrm{H_2O/D_2O}$ identify all five (ratio $6.4\times10^{-3}$). The
+design is robust because the isotope substitution scales $k_{\rm PCET}$ but not
+$k_{\rm rec}$, adding an independent axis to the Arrhenius family.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Rank of the log-sensitivity matrix for temperature and isotope
+protocols. The model is M4 with the PCET product made invisible
+($w_E=0$), so only the flavin-radical trace is observed.}
+\label{tab:kie}
+\begin{tabular}{lccc}
+\toprule
+protocol & identifiable / parameters & min.\ singular ratio\\
+\midrule
+1 temperature, known barriers & 1/2 & $2.0\times10^{-16}$\\
+2 temperatures, known distinct barriers & 2/2 & $1.0\times10^{-1}$\\
+2 temperatures, equal barriers & 1/2 & $1.7\times10^{-16}$\\
+3 temperatures, unknown barriers & 3/4 & $1.1\times10^{-11}$\\
+2 temperatures $\times$ $\mathrm{H_2O/D_2O}$, known KIE & 4/4 & $5.3\times10^{-2}$\\
+3 temperatures $\times$ $\mathrm{H_2O/D_2O}$, unknown KIE & 5/5 & $6.4\times10^{-3}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Warm-started BOED turns this ranking into a quantitative design frontier
+(Table~\ref{tab:eig}). The PCET EIG rises from \EIGPCETSTART to \EIGPCETEND nats
+as the number of gates increases from 2 to 10, and the flavoprotein EIG rises
+from \EIGFLAVOSTART to \EIGFLAVOEND nats from 2 to 8 fields. The worst-case
+Cram\'er--Rao bound falls correspondingly. Unlike the cold-started v1.0 run,
+the sequence is monotone by construction: every new design contains the previous
+one, and the optimiser retains the best evaluated candidate.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Warm-started BOED Pareto frontier. EIG is in nats; CRLB is the
+largest marginal standard deviation in log-parameter units.}
+\label{tab:eig}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{PCET} & \multicolumn{2}{c}{flavoprotein}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+design size & EIG & worst CRLB & EIG & worst CRLB\\
+\midrule
+2 & \EIGPCETTWO & \CRLBPCTWO & \EIGFLAVOTWO & \CRLBFLAVOTWO\\
+3 & \EIGPCETTHREE & \CRLBPCTHREE & \EIGFLAVOTHREE & \CRLBFLAVOTHREE\\
+4 & \EIGPCETFOUR & \CRLBPCTFOUR & \EIGFLAVOFOUR & \CRLBFLAVOFOUR\\
+5 & \EIGPCETFIVE & \CRLBPCTFIVE & \EIGFLAVOFIVE & \CRLBFLAVOFIVE\\
+6 & \EIGPCETSIX & \CRLBPCTSIX & \EIGFLAVOSIX & \CRLBFLAVOSIX\\
+8 & \EIGPCETEIGHT & \CRLBPCTEIGHT & \EIGFLAVOEIGHT & \CRLBFLAVOEIGHT\\
+10 & \EIGPCETTEN & \CRLBPCTTEN & -- & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_eig.pdf}
+\caption{Expected information gain versus design size. Grey dashed: cold-started
+v1.0 run, which is non-monotone. Coloured: warm-started v1.1 run. The warm
+start guarantees a non-decreasing frontier.}
+\label{fig:eig}
+\end{figure}
+
+\subsection{Re-audit of Xu \textit{et al.} (2021)}
+Xu \textit{et al.} report $\Bhalf=4.9\pm1.6$~mT for ErCry4 WT and
+$14.3\pm1.7$~mT for AtCry1. Their source-data workbook contains means only, so
+we digitised the per-point standard errors from Fig.~2a,b. Refitting all four
+field sweeps with those errors gives the posterior summaries in
+Table~\ref{tab:xu} and Fig.~\ref{fig:xu}. All four chains converge
+($\hat R\le1.0008$) and all four $\Bhalf$ profile likelihoods are bounded away
+from the prior edges. The WT pH~7 and pH~8 values agree with each other and with
+the published WT value within errors; WDF is the tightest
+($4.57\pm0.25$~mT); AtCry1 is consistent with the published
+$14.3\pm1.7$~mT but with a larger uncertainty. The reduced $\chi^2$ values are
+below one for all four data sets, indicating that the two-parameter MARY form
+is adequate at the digitised noise level.
+
+The comparison also illustrates the cost of assuming a noise floor. With a flat
+$0.5\%$ floor the WDF half-field is $4.57\pm0.25$~mT, essentially identical,
+whereas WT pH~7 moves to $\WTpHSeven$~mT and the pH~8 uncertainty changes by
+\PHpHEightFactor. A flat floor is not wrong, but it is an assumption; the
+published per-point errors are preferable when they can be recovered.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Xu \textit{et al.} field sweeps refitted with digitised per-point
+standard errors. Errors are posterior standard deviations; the 95\% interval is
+from the pooled MCMC sample.}
+\label{tab:xu}
+\begin{tabular}{lccccc}
+\toprule
+data set & $\Bhalf$ (mT) & 95\% interval & $\chi^2_{\rm red}$ & $\hat R_{\max}$ & ESS\\
+\midrule
+ErCry4 WT pH~7 & $5.62\pm1.97$ & $[2.39,10.06]$ & 0.48 & 1.0008 & 5617\\
+ErCry4 WT pH~8 & $5.83\pm2.61$ & $[1.68,12.06]$ & 0.06 & 1.0006 & 4931\\
+ErCry4 WDF pH~7 & $4.57\pm0.25$ & $[4.09,5.08]$ & 0.23 & 1.0004 & 6462\\
+AtCry1 WT pH~7 & $14.72\pm2.89$ & $[9.90,21.23]$ & 0.27 & 1.0005 & 5457\\
+\midrule
+Xu et al.\ (published) & $4.9\pm1.6$ / $14.3\pm1.7$ & -- & -- & -- & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/fig4_xu.pdf}
+\caption{Half-field estimates from the published per-point standard errors
+(coloured) compared with the values reported by Xu \textit{et al.} (grey) where
+available.}
+\label{fig:xu}
+\end{figure}
+
+\section{Discussion}
+
+The forward-model result is the most consequential. SW is often described as a
+cheap approximation whose error is small at high field; our real-tensor
+calculation confirms that at \SI{21.6}{\milli\tesla} the error is below
+$0.25$ percentage points. But the same calculation shows a $5$--$6$ point
+overestimate at \SI{50}{\micro\tesla}, with a sign change in the geomagnetic
+range. Any inference that uses SW to fit low-field data, including fits of
+orientation-dependent yields, inherits a bias larger than many reported effects.
+The truncation test adds a second caution: at \SI{3}{\milli\tesla}, using 8
+rather than all 27 database nuclei shifts the SW yield by more than the
+SW--quantum bias. Neither approximation is uniformly conservative.
+
+The hybrid-compass map explains why the literature can contain apparently
+contradictory conclusions. A single scalar amplification factor is not a
+well-defined property of a model: it depends on dephasing, local-field disorder,
+angular disorder and the chosen observable. In the synthetic grid, peak
+amplification is a minority effect; with real tensors, peak amplification is
+robust but RMS amplification is not. Future claims should state the metric, the
+disorder model and the tensor set.
+
+The identifiability analysis gives a constructive answer to a common objection:
+if the kinetic scheme is sloppy, no amount of precise measurement at one
+condition will determine it. Temperature alone helps only when the Arrhenius
+barriers differ, and even then unknown barriers leave a direction undetermined.
+A solvent isotope series is cheap and decisive because it adds a known
+multiplicative axis. The $3T\times\mathrm{H_2O/D_2O}$ design identifies all
+five parameters in the reduced model; the BOED frontier quantifies how much
+information each additional gate or field buys.
+
+The Xu re-audit is deliberately modest. The published half-fields are
+reproduced, and the per-point errors give tighter, more honest intervals than a
+flat floor. The digitisation is the main new uncertainty: error bars were read
+from a raster image at roughly $\pm0.04$ percentage points, and the zero-field
+point is fixed at zero by construction. The resulting intervals should be
+interpreted with that caveat. A full re-analysis would require the original
+per-point replicates, which are not in the public source data.
+
+\paragraph{Limitations.}
+The synthetic Stage~1/2 benchmarks use placeholder hyperfine couplings, a single
+orientation and no powder average; they are not quantitative predictions for
+Cry4. The real-tensor slice uses three nuclei (48-dimensional pair space) for
+tractability, so it tests the direction of the effect rather than its
+converged magnitude. SSE standard errors include trajectory sampling only; the
+measured time-step systematic is about $1.5\times10^{-5}$ at $r_{\rm std}=0$ and
+is smaller than the dephased-run sampling noise. The M5 model is
+phenomenological: the magnetite field distribution is not derived from a
+physical nanoparticle ensemble. The kinetic rank analysis uses a reduced M4
+model with the PCET product invisible; adding observables can only increase
+rank, but the quantitative thresholds would change. Finally, the literature
+statements in this preprint are based on a bounded search and should not be read
+as a systematic review.
+
+\section{Reproducibility}
+\begin{sloppypar}
+The \texttt{cry4a} package (v1.1.0) contains the forward models, SW and SSE
+solvers, BOED, profile likelihood and MCMC code, the bundled Xu source data with
+digitised standard errors, and the real RadicalPy tensor extract. The campaign
+is reproduced by \texttt{python scripts/run\_heavy\_campaign.py}; the SEM
+digitisation by \texttt{python scripts/extract\_xu2021\_sem.py}; the figures by
+\texttt{python docs/preprint/make\_figures.py}. Checkpoints and JSON summaries
+for every stage are included under \texttt{results/}. The test suite covers the
+dataset provenance, spin dynamics, inference and campaign smoke paths.
+\end{sloppypar}
+
+\section*{Acknowledgements}
+This work used the RadicalPy 1.0.9 hyperfine database (MIT licence) and the
+public Xu \textit{et al.} source data. No external funding.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{Xu2021} J.~Xu \textit{et al.}, Magnetic sensitivity of cryptochrome 4
+from a migratory songbird, \textit{Nature} \textbf{594}, 535--540 (2021).
+\bibitem{Ritz2000} T.~Ritz, S.~Adem and K.~Schulten, A model for
+photoreceptor-based magnetoreception in birds, \textit{Biophys.\ J.}
+\textbf{78}, 707--718 (2000).
+\bibitem{Schulten1978} K.~Schulten and P.~G.~Wolynes, Semiclassical description
+of electron spin motion in radicals including the effect of electron hopping,
+\textit{J.\ Chem.\ Phys.} \textbf{68}, 3292--3297 (1978).
+\bibitem{Manolopoulos2013} D.~E.~Manolopoulos and P.~J.~Hore, An improved
+semiclassical theory of radical pair recombination reactions,
+\textit{J.\ Chem.\ Phys.} \textbf{139}, 124106 (2013).
+\bibitem{Haberkorn1976} R.~Haberkorn, Density matrix description of
+spin-selective radical pair reactions, \textit{Mol.\ Phys.} \textbf{32},
+1491--1493 (1976).
+\bibitem{Timmel1998} C.~R.~Timmel, U.~Till, B.~Brocklehurst, K.~A.~McLauchlan
+and P.~J.~Hore, Effects of weak magnetic fields on free radical recombination
+reactions, \textit{Mol.\ Phys.} \textbf{95}, 71--89 (1998).
+\bibitem{Gutenkunst2007} R.~N.~Gutenkunst \textit{et al.}, Universally sloppy
+parameter sensitivities in systems biology models, \textit{PLoS Comput.\ Biol.}
+\textbf{3}, e189 (2007).
+\bibitem{Raue2009} A.~Raue \textit{et al.}, Structural and practical
+identifiability analysis of partially observed dynamical models by exploiting
+the profile likelihood, \textit{Bioinformatics} \textbf{25}, 1923--1929 (2009).
+\bibitem{Chaloner1995} K.~Chaloner and I.~Verdinelli, Bayesian experimental
+design: a review, \textit{Stat.\ Sci.} \textbf{10}, 273--304 (1995).
+\bibitem{Gelman1992} A.~Gelman and D.~B.~Rubin, Inference from iterative
+simulation using multiple sequences, \textit{Stat.\ Sci.} \textbf{7}, 457--472
+(1992).
+\bibitem{White2016} A.~White \textit{et al.}, Optimal experimental design for
+sloppy models, arXiv:1602.05135 (2016).
+\bibitem{Smith2024} Smith \textit{et al.}, Quantum Fisher information for
+compass direction, arXiv:2401.02923 (2024).
+\end{thebibliography}
+
+\end{document}

@@ -35,6 +35,7 @@ in for particle moment and pair-particle distance. See README.md.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import Sequence
 
 import numpy as np
 
@@ -58,14 +59,38 @@ class HybridAmplification:
             raise ValueError(f"b0_T must be non-negative, got {self.b0_T}")
 
 
+def _dipolar_vector(b0_T: float, ambient_unit: np.ndarray) -> np.ndarray:
+    projection = float(np.dot(ambient_unit, _PAIR_AXIS))
+    return b0_T * (3.0 * projection * _PAIR_AXIS - ambient_unit)
+
+
 def dipolar_field(b0_T: float, theta_rad: float) -> np.ndarray:
     """Dipolar field vector (tesla) at the pair, in the molecular frame.
 
     The particle-pair axis is +z; the ambient field sits at polar angle theta.
     """
-    ambient = ambient_direction(theta_rad)
-    projection = float(np.dot(ambient, _PAIR_AXIS))
-    return b0_T * (3.0 * projection * _PAIR_AXIS - ambient)
+    return _dipolar_vector(b0_T, ambient_direction(theta_rad))
+
+
+def local_field_vector(
+    amplification: HybridAmplification,
+    direction: Sequence[float],
+    applied_T: float,
+) -> tuple[float, tuple[float, float, float]]:
+    """Total field at the pair for an arbitrary 3D ambient direction: (magnitude, unit direction)."""
+    axis = np.asarray(direction, dtype=float)
+    norm = float(np.linalg.norm(axis))
+    if norm == 0.0:
+        raise ValueError("field direction must be a non-zero vector")
+    ambient = axis / norm
+
+    total = applied_T * ambient + _dipolar_vector(amplification.b0_T, ambient)
+    magnitude = float(np.linalg.norm(total))
+    if magnitude == 0.0:
+        return 0.0, (0.0, 0.0, 1.0)
+
+    unit = total / magnitude
+    return magnitude, (float(unit[0]), float(unit[1]), float(unit[2]))
 
 
 def local_field(
@@ -78,15 +103,7 @@ def local_field(
     With b0_T = 0 this returns the bare applied field at angle theta, so the
     unamplified mechanism is recovered exactly.
     """
-    total = applied_T * ambient_direction(theta_rad) + dipolar_field(
-        amplification.b0_T, theta_rad
-    )
-    magnitude = float(np.linalg.norm(total))
-    if magnitude == 0.0:
-        return 0.0, (0.0, 0.0, 1.0)
-
-    unit = total / magnitude
-    return magnitude, (float(unit[0]), float(unit[1]), float(unit[2]))
+    return local_field_vector(amplification, ambient_direction(theta_rad), applied_T)
 
 
 def amplification_factor(
@@ -97,3 +114,93 @@ def amplification_factor(
         raise ValueError(f"reference_T must be positive, got {reference_T}")
     magnitude, _ = local_field(amplification, theta_rad, reference_T)
     return magnitude / reference_T
+
+
+def b0_grid_gaussian(
+    mean_b0_T: float,
+    sigma_b0_T: float,
+    n_points: int = 21,
+    n_sigma: float = 3.5,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Quadrature grid and normalized weights for a truncated-Gaussian B0 spread.
+
+    Models particle-to-pair distance or moment disorder around `mean_b0_T`,
+    clipped to non-negative dipolar scales (b0_T >= 0).
+    """
+    if mean_b0_T < 0.0:
+        raise ValueError(f"mean_b0_T must be non-negative, got {mean_b0_T}")
+    if sigma_b0_T < 0.0:
+        raise ValueError(f"sigma_b0_T must be non-negative, got {sigma_b0_T}")
+    if n_points < 1:
+        raise ValueError(f"n_points must be at least 1, got {n_points}")
+    if n_sigma <= 0.0:
+        raise ValueError(f"n_sigma must be positive, got {n_sigma}")
+
+    if sigma_b0_T == 0.0 or n_points == 1:
+        return np.array([float(mean_b0_T)], dtype=float), np.array([1.0], dtype=float)
+
+    low = max(0.0, mean_b0_T - n_sigma * sigma_b0_T)
+    high = mean_b0_T + n_sigma * sigma_b0_T
+    grid = np.linspace(low, high, n_points, dtype=float)
+    weights = np.exp(-0.5 * ((grid - mean_b0_T) / sigma_b0_T) ** 2)
+    weights /= float(np.sum(weights))
+    return grid, weights
+
+
+def b0_grid_lognormal(
+    median_b0_T: float,
+    rel_sigma: float,
+    n_points: int = 21,
+    n_sigma: float = 3.5,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Quadrature grid and normalized weights for a log-normal B0 distribution.
+
+    Because dipolar field scales as 1/r^3, particle-pair distance jitter maps to
+    a skewed, strictly positive B0 spread. Uses log-standard-deviation
+    sigma_ln = sqrt(ln(1 + rel_sigma^2)) over evenly spaced log-grid points.
+    """
+    if median_b0_T < 0.0:
+        raise ValueError(f"median_b0_T must be non-negative, got {median_b0_T}")
+    if rel_sigma < 0.0:
+        raise ValueError(f"rel_sigma must be non-negative, got {rel_sigma}")
+    if n_points < 1:
+        raise ValueError(f"n_points must be at least 1, got {n_points}")
+    if n_sigma <= 0.0:
+        raise ValueError(f"n_sigma must be positive, got {n_sigma}")
+
+    if rel_sigma == 0.0 or n_points == 1:
+        return np.array([float(median_b0_T)], dtype=float), np.array([1.0], dtype=float)
+    if median_b0_T == 0.0:
+        raise ValueError("median_b0_T must be positive when rel_sigma > 0")
+
+    sigma_ln = float(np.sqrt(np.log1p(rel_sigma**2)))
+    mu_ln = float(np.log(median_b0_T))
+    log_grid = np.linspace(
+        mu_ln - n_sigma * sigma_ln, mu_ln + n_sigma * sigma_ln, n_points, dtype=float
+    )
+    weights = np.exp(-0.5 * ((log_grid - mu_ln) / sigma_ln) ** 2)
+    weights /= float(np.sum(weights))
+    return np.exp(log_grid), weights
+
+
+def angular_grid_gaussian(
+    sigma_theta_rad: float,
+    n_points: int = 9,
+    n_sigma: float = 3.0,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Deterministic quadrature grid for particle-axis angular disorder (radians)."""
+    if sigma_theta_rad < 0.0:
+        raise ValueError(f"sigma_theta_rad must be non-negative, got {sigma_theta_rad}")
+    if n_points < 1:
+        raise ValueError(f"n_points must be at least 1, got {n_points}")
+    if n_sigma <= 0.0:
+        raise ValueError(f"n_sigma must be positive, got {n_sigma}")
+
+    if sigma_theta_rad == 0.0 or n_points == 1:
+        return np.array([0.0], dtype=float), np.array([1.0], dtype=float)
+
+    span = n_sigma * sigma_theta_rad
+    grid = np.linspace(-span, span, n_points, dtype=float)
+    weights = np.exp(-0.5 * (grid / sigma_theta_rad) ** 2)
+    weights /= float(np.sum(weights))
+    return grid, weights

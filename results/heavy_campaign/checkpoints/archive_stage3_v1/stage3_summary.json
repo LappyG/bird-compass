@@ -1,0 +1,83 @@
+{
+  "stage": 3,
+  "global_n_samples": 1024,
+  "global_min_rank": 3,
+  "global_max_rank": 6,
+  "global_full_rank_fraction": 0.017578125,
+  "global_median_min_sv_ratio": 9.407302270374176e-18,
+  "pcet_pareto": [
+    {
+      "gates": 2,
+      "eig_nats": 4.698617940651357,
+      "worst_crlb": 0.1016378313890564
+    },
+    {
+      "gates": 3,
+      "eig_nats": 5.5060578610515565,
+      "worst_crlb": 0.10451687571242094
+    },
+    {
+      "gates": 4,
+      "eig_nats": 5.913153524105536,
+      "worst_crlb": 0.06833227326075839
+    },
+    {
+      "gates": 5,
+      "eig_nats": 6.2838479037198525,
+      "worst_crlb": 0.06729191337356272
+    },
+    {
+      "gates": 6,
+      "eig_nats": 6.696177454813632,
+      "worst_crlb": 0.06712950910411114
+    },
+    {
+      "gates": 8,
+      "eig_nats": 6.686301005528012,
+      "worst_crlb": 0.05493227820447313
+    },
+    {
+      "gates": 10,
+      "eig_nats": 7.449477388703154,
+      "worst_crlb": 0.03947662145164991
+    },
+    {
+      "gates": 12,
+      "eig_nats": 7.582256221242107,
+      "worst_crlb": 0.03986659515704958
+    }
+  ],
+  "flavoprotein_pareto": [
+    {
+      "fields": 2,
+      "eig_nats": 6.052214379448309,
+      "worst_crlb": 0.10126172666764088
+    },
+    {
+      "fields": 3,
+      "eig_nats": 6.397312387120935,
+      "worst_crlb": 0.04846146205293548
+    },
+    {
+      "fields": 4,
+      "eig_nats": 6.25169572112502,
+      "worst_crlb": 0.09387791625674816
+    },
+    {
+      "fields": 5,
+      "eig_nats": 9.002676501236857,
+      "worst_crlb": 0.03390898458738108
+    },
+    {
+      "fields": 6,
+      "eig_nats": 8.275071320851373,
+      "worst_crlb": 0.035899470599571284
+    },
+    {
+      "fields": 8,
+      "eig_nats": 10.373048586412363,
+      "worst_crlb": 0.03049829424611034
+    }
+  ],
+  "runtime_s": 3611.5969723949675
+}

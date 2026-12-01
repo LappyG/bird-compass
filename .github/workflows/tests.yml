@@ -45,3 +45,5 @@ jobs:
             python -m cry4a.simulate --mechanism "$m" > /dev/null
           done
           python -m cry4a.simulate --mechanism M3 --r-std 4.5e7 > /dev/null
+          python -m cry4a.design --target pcet --snr 200 > /dev/null
+          python -m cry4a.reproduce > /dev/null

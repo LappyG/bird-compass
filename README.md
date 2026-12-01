@@ -13,9 +13,9 @@ This package asks the prior question: **can the published measurement types tell
 
 It implements Haberkorn spin dynamics with singlet–triplet dephasing over an extended mechanism graph, plus a sensitivity-rank engine that certifies when parameters are *structurally* non-identifiable and names the offending combination.
 
-> **What this is:** a working simulator with 177 tests and five concrete results (below). Every rate constant is a documented placeholder, not a measurement — see [Data contract](#data-contract). No machine learning; the identifiability results are linear algebra.
+> **What this is:** a working simulator with 245 tests and five concrete results (below). Every rate constant is a documented placeholder, not a measurement — see [Data contract](#data-contract). No machine learning; the identifiability results are linear algebra.
 >
-> The `Kimi_Agent_Blueprint Verification Review/` folder contains exploratory planning documents written while scoping the project. They are working notes, not submitted or peer-reviewed work.
+> The `docs/archive/` folder contains exploratory planning documents written while scoping the project. They are working notes, not submitted or peer-reviewed work.
 
 ---
 
@@ -27,7 +27,7 @@ Requires Python ≥ 3.10, numpy and scipy only. CI runs the suite on Python 3.10
 python3 -m venv .venv && .venv/bin/python -m pip install -e '.[test]'
 ```
 
-Run the test suite (177 tests, ~3 s):
+Run the test suite (245 tests, ~2 min):
 
 ```bash
 .venv/bin/python -m pytest
@@ -91,6 +91,21 @@ Hore (2026) proposes that a magnetite particle amplifies the geomagnetic field a
 
 A sharp feature centred on `B₀` (3.025 mT, FWHM ≈ 1.35 mT) against a smooth standard-model response. The mechanism is a **cancellation**: at θ = 90° the dipolar field opposes the applied field, so the total collapses to `|B_app − B₀|` while the axial pair sits at `B_app + 2B₀`.
 
+### 3. Measured dephasing erodes spin-based discrimination — but not the kinetic degeneracy
+
+Singlet–triplet dephasing has been measured at `r_STD ≈ 3–6 × 10⁷ s⁻¹`, which is **30–60× faster than recombination** and 4–7× faster than geomagnetic precession. Turning it on is decisive:
+
+| `r_STD` / s⁻¹ | MFE retained | M5-vs-M3 separation |
+|---:|---:|---:|
+| 0 | 100% | **20.7×** |
+| 3×10⁷ | 12.1% | 1.9× |
+| 6×10⁷ | 5.6% | **1.4×** |
+| 10⁹ | −4.4% *(sign flip)* | 1.3× |
+
+Meanwhile **H2 is completely untouched** — identical singular values to every digit at `r_STD` = 0, 4.5×10⁷ and 10⁹, because it is a kinetic-layer result and dephasing acts only on the spin layer.
+
+That contrast is the substantive finding: **kinetic degeneracies are robust; spin-based discrimination is fragile.** Any identifiability claim computed without dephasing is optimistic.
+
 ### 4. An accumulated readout costs one identifiable rate per missing time gate
 
 The flavoprotein ODMR experiments do not measure a microsecond transient. Meng et al. (ref 11) report contrast building over ~0.5–1 s from long-lived states formed by "redox or (de)protonation reactions", so the measurement integrates over many excitation cycles. Modelling that as a partitioned integral of the observable gives a sharp rule:
@@ -115,21 +130,6 @@ The flavoprotein ODMR experiments do not measure a microsecond transient. Meng e
 
 With `RP_E` unobserved the degeneracy is structural and no readout scheme touches it — rank stays 1/2 even at 20 gates. But once `RP_E` is visible, a *fully accumulated* measurement still cannot separate `k_rec` from `k_PCET`. The falsification route needs **both** an observable PCET product **and** at least two-gate time resolution. A single steady-state number is not enough, however visible the product.
 
-### 3. Measured dephasing erodes spin-based discrimination — but not the kinetic degeneracy
-
-Singlet–triplet dephasing has been measured at `r_STD ≈ 3–6 × 10⁷ s⁻¹`, which is **30–60× faster than recombination** and 4–7× faster than geomagnetic precession. Turning it on is decisive:
-
-| `r_STD` / s⁻¹ | MFE retained | M5-vs-M3 separation |
-|---:|---:|---:|
-| 0 | 100% | **20.7×** |
-| 3×10⁷ | 12.1% | 1.9× |
-| 6×10⁷ | 5.6% | **1.4×** |
-| 10⁹ | −4.4% *(sign flip)* | 1.3× |
-
-Meanwhile **H2 is completely untouched** — identical singular values to every digit at `r_STD` = 0, 4.5×10⁷ and 10⁹, because it is a kinetic-layer result and dephasing acts only on the spin layer.
-
-That contrast is the substantive finding: **kinetic degeneracies are robust; spin-based discrimination is fragile.** Any identifiability claim computed without dephasing is optimistic.
-
 ### 5. A rate is only measurable when `k·T ≈ 1` — in both directions
 
 Rate constants span orders of magnitude, so the meaningful sensitivity is `∂y/∂ln k = k·∂y/∂k`, not `∂y/∂k`. This is not cosmetic. Because `d/dk e^{−kt} → −t` as `k → 0`, the *absolute* Jacobian saturates at a non-zero constant and will call an unmeasurably slow rate identifiable. The log-sensitivity vanishes instead.
@@ -149,6 +149,23 @@ In the `k·T ≪ 1` regime conditioning falls **linearly in k** — each decade 
 Note this is practical, not structural, non-identifiability — the ratio never crosses the 10⁻¹⁰ degeneracy threshold. Distinguishing the two is the whole point of the tolerance.
 
 ---
+
+## Preprint and heavy campaign (v1.1.0)
+
+The v1.1.0 preprint is [`docs/preprint/preprint.pdf`](docs/preprint/preprint.pdf) (LaTeX source alongside it). It is built around four bounded, reproducible results:
+
+1. a real-tensor Schulten--Wolynes versus exact-quantum crossover between 0.5 and 3 mT;
+2. an M5 hybrid-compass disorder map, plus a 48-dimensional real-tensor slice;
+3. the kinetic degeneracy and a `3T x H2O/D2O` protocol that breaks it, with a monotone BOED frontier;
+4. a re-audit of Xu et al. (2021) using per-point s.e.m. digitised from their Fig. 2.
+
+The full numerical record, including every caveat and the withdrawn Fig. 2d fits, is in [`docs/RESULTS_2026-11-30.md`](docs/RESULTS_2026-11-30.md). Reproduce with:
+
+```bash
+python scripts/run_heavy_campaign.py --output-dir results/heavy_campaign
+python scripts/extract_xu2021_sem.py path/to/fig2.png --write
+python docs/preprint/make_figures.py
+```
 
 ## Mechanism graph
 
@@ -450,19 +467,19 @@ The same flavin–tryptophan radical pair modelled here now underpins engineered
 
 **Why radio-frequency observables matter beyond the laboratory**
 
-15. Ritz, T., Thalau, P., Phillips, J. B., Wiltschko, R. & Wiltschko, W. Resonance effects indicate a radical-pair mechanism for avian magnetic compass. *Nature* **429**, 177–180 (2004). [doi:10.1038/nature02534](https://doi.org/10.1038/nature02534) — *weak RF fields disrupt orientation, the original in-vivo evidence for the mechanism*
-16. Engels, S. et al. Anthropogenic electromagnetic noise disrupts magnetic compass orientation in a migratory bird. *Nature* **509**, 353–356 (2014). [doi:10.1038/nature13290](https://doi.org/10.1038/nature13290) — *the applied stake: urban electromagnetic noise measurably impairs migration*
+12. Ritz, T., Thalau, P., Phillips, J. B., Wiltschko, R. & Wiltschko, W. Resonance effects indicate a radical-pair mechanism for avian magnetic compass. *Nature* **429**, 177–180 (2004). [doi:10.1038/nature02534](https://doi.org/10.1038/nature02534) — *weak RF fields disrupt orientation, the original in-vivo evidence for the mechanism*
+13. Engels, S. et al. Anthropogenic electromagnetic noise disrupts magnetic compass orientation in a migratory bird. *Nature* **509**, 353–356 (2014). [doi:10.1038/nature13290](https://doi.org/10.1038/nature13290) — *the applied stake: urban electromagnetic noise measurably impairs migration*
 
 **Software this package does not attempt to replace**
 
 Both implement RF/microwave driving, ODMR, relaxation and powder averaging, which are deliberately out of scope here (see [Limitations](#limitations-and-scope)).
 
-17. Nielsen, C. & Solov'yov, I. A. MolSpin — Flexible and extensible general spin dynamics software. *J. Chem. Phys.* **151**, 194105 (2019). [doi:10.1063/1.5125043](https://doi.org/10.1063/1.5125043)
-18. Pažėra, G. J., Fay, T. P., Solov'yov, I. A., Hore, P. J. & Gerhards, L. Spin Dynamics of Radical Pairs Using the Stochastic Schrödinger Equation in MolSpin. *J. Chem. Theory Comput.* **20**, 8412–8421 (2024). [doi:10.1021/acs.jctc.4c00361](https://doi.org/10.1021/acs.jctc.4c00361) — *convergence target*
-19. Antill, L. M. & Vatai, E. RadicalPy: A Tool for Spin Dynamics Simulations. *J. Chem. Theory Comput.* **20**, 9488–9499 (2024). [doi:10.1021/acs.jctc.4c00887](https://doi.org/10.1021/acs.jctc.4c00887)
+14. Nielsen, C. & Solov'yov, I. A. MolSpin — Flexible and extensible general spin dynamics software. *J. Chem. Phys.* **151**, 194105 (2019). [doi:10.1063/1.5125043](https://doi.org/10.1063/1.5125043)
+15. Pažėra, G. J., Fay, T. P., Solov'yov, I. A., Hore, P. J. & Gerhards, L. Spin Dynamics of Radical Pairs Using the Stochastic Schrödinger Equation in MolSpin. *J. Chem. Theory Comput.* **20**, 8412–8421 (2024). [doi:10.1021/acs.jctc.4c00361](https://doi.org/10.1021/acs.jctc.4c00361) — *convergence target*
+16. Antill, L. M. & Vatai, E. RadicalPy: A Tool for Spin Dynamics Simulations. *J. Chem. Theory Comput.* **20**, 9488–9499 (2024). [doi:10.1021/acs.jctc.4c00887](https://doi.org/10.1021/acs.jctc.4c00887)
 
 ---
 
 ## License
 
-To be determined before publication. Note that reuse terms for any imported experimental data are tracked separately per source in the provenance manifest, and are not covered by this repository's license.
+MIT License — see [LICENSE](LICENSE). Note that reuse terms for any imported experimental data are tracked separately per source in the provenance manifest, and are not covered by this repository's license.

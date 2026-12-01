@@ -1,0 +1,26 @@
+{
+  "dataset_key": "Fig2d:ErCry4",
+  "y_unit": "mfe_percent",
+  "rel_noise_floor": 0.01,
+  "noise_std": 1.0,
+  "rhat": [
+    1.0144289374208248,
+    1.008491629821089
+  ],
+  "total_ess": [
+    546.6647908456406,
+    551.0496339042467
+  ],
+  "mean_acceptance": 0.004296875,
+  "b_half_mean_mT": 0.21302468756409879,
+  "b_half_std_mT": 0.09274935896972428,
+  "b_half_ci95_mT": [
+    0.10027554468736273,
+    0.4813639508279345
+  ],
+  "profile_b_half_identifiable": false,
+  "profile_b_half_ci_mT": [
+    -Infinity,
+    0.5
+  ]
+}

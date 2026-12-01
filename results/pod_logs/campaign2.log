@@ -1,0 +1,92 @@
+Starting heavy campaign (smoke=False, workers=64, device=cuda, precision=fp64) -> results/heavy_campaign
+[Stage 1 1/36] n1_b50uT_r0e+00: exact=0.40057 sse=0.40059±1.51e-16 sw=0.43962 (bias=+0.0391) [elapsed=0.0s, ETA=0.0s]
+[Stage 1 2/36] n1_b50uT_r4e+07: exact=0.36073 sse=0.36000±5.65e-04 sw=0.44559 (bias=+0.0849) [elapsed=0.0s, ETA=0.0s]
+[Stage 1 3/36] n1_b3000uT_r0e+00: exact=0.50012 sse=0.50014±2.87e-17 sw=0.51082 (bias=+0.0107) [elapsed=0.0s, ETA=0.0s]
+[Stage 1 4/36] n1_b3000uT_r4e+07: exact=0.50828 sse=0.50862±4.09e-04 sw=0.56231 (bias=+0.0540) [elapsed=0.0s, ETA=0.0s]
+[Stage 1 5/36] n1_b21600uT_r0e+00: exact=0.50026 sse=0.50027±2.27e-17 sw=0.51098 (bias=+0.0107) [elapsed=0.0s, ETA=0.0s]
+[Stage 1 6/36] n1_b21600uT_r4e+07: exact=0.51154 sse=0.51150±3.18e-04 sw=0.56695 (bias=+0.0554) [elapsed=0.0s, ETA=0.0s]
+[Stage 1 7/36] n2_b50uT_r0e+00: exact=0.35099 sse=0.35112±8.09e-05 sw=0.40905 (bias=+0.0581) [elapsed=0.0s, ETA=0.0s]
+[Stage 1 8/36] n2_b50uT_r4e+07: exact=0.38296 sse=0.38439±7.02e-04 sw=0.36107 (bias=-0.0219) [elapsed=0.0s, ETA=0.0s]
+[Stage 1 9/36] n2_b3000uT_r0e+00: exact=0.50300 sse=0.50302±5.88e-07 sw=0.51041 (bias=+0.0074) [elapsed=0.0s, ETA=0.0s]
+[Stage 1 10/36] n2_b3000uT_r4e+07: exact=0.58757 sse=0.58849±1.62e-03 sw=0.55779 (bias=-0.0298) [elapsed=0.0s, ETA=0.0s]
+[Stage 1 11/36] n2_b21600uT_r0e+00: exact=0.50322 sse=0.50324±1.14e-08 sw=0.51067 (bias=+0.0074) [elapsed=0.0s, ETA=0.0s]
+[Stage 1 12/36] n2_b21600uT_r4e+07: exact=0.59483 sse=0.59410±1.34e-03 sw=0.56467 (bias=-0.0302) [elapsed=0.0s, ETA=0.0s]
+[Stage 1 13/36] n4_b50uT_r0e+00: exact=0.42676 sse=0.42683±6.04e-05 sw=0.40870 (bias=-0.0181) [elapsed=0.0s, ETA=0.0s]
+[Stage 1 14/36] n4_b50uT_r4e+07: exact=0.34856 sse=0.34860±1.08e-03 sw=0.35713 (bias=+0.0086) [elapsed=0.0s, ETA=0.0s]
+[Stage 1 15/36] n4_b3000uT_r0e+00: exact=0.50301 sse=0.50303±2.19e-07 sw=0.50891 (bias=+0.0059) [elapsed=0.0s, ETA=0.0s]
+[Stage 1 16/36] n4_b3000uT_r4e+07: exact=0.55372 sse=0.55237±9.14e-04 sw=0.54756 (bias=-0.0062) [elapsed=0.0s, ETA=0.0s]
+[Stage 1 17/36] n4_b21600uT_r0e+00: exact=0.50334 sse=0.50336±2.73e-08 sw=0.50920 (bias=+0.0059) [elapsed=0.0s, ETA=0.0s]
+[Stage 1 18/36] n4_b21600uT_r4e+07: exact=0.56345 sse=0.56367±1.47e-03 sw=0.55713 (bias=-0.0063) [elapsed=0.0s, ETA=0.0s]
+[Stage 1 19/36] n6_b50uT_r0e+00: exact=nan sse=0.37378±4.79e-05 sw=0.40711 (bias=+0.0333) [elapsed=0.0s, ETA=0.0s]
+[Stage 1 20/36] n6_b50uT_r4e+07: exact=nan sse=0.33757±1.10e-03 sw=0.35164 (bias=+0.0141) [elapsed=0.0s, ETA=0.0s]
+[Stage 1 21/36] n6_b3000uT_r0e+00: exact=nan sse=0.50399±4.30e-07 sw=0.50756 (bias=+0.0036) [elapsed=0.0s, ETA=0.0s]
+[Stage 1 22/36] n6_b3000uT_r4e+07: exact=nan sse=0.53891±1.39e-03 sw=0.54005 (bias=+0.0011) [elapsed=0.0s, ETA=0.0s]
+[Stage 1 23/36] n6_b21600uT_r0e+00: exact=nan sse=0.50439±5.40e-08 sw=0.50796 (bias=+0.0036) [elapsed=0.0s, ETA=0.0s]
+[Stage 1 24/36] n6_b21600uT_r4e+07: exact=nan sse=0.55134±1.67e-03 sw=0.55107 (bias=-0.0003) [elapsed=0.0s, ETA=0.0s]
+[Stage 1 25/36] n8_b50uT_r0e+00: exact=nan sse=0.38681±4.44e-05 sw=0.40683 (bias=+0.0200) [elapsed=0.0s, ETA=0.0s]
+[Stage 1 26/36] n8_b50uT_r4e+07: exact=nan sse=0.33408±2.42e-03 sw=0.34893 (bias=+0.0149) [elapsed=0.0s, ETA=0.0s]
+[Stage 1 27/36] n8_b3000uT_r0e+00: exact=nan sse=0.50852±1.24e-06 sw=0.50703 (bias=-0.0015) [elapsed=0.0s, ETA=0.0s]
+[Stage 1 28/36] n8_b3000uT_r4e+07: exact=nan sse=0.53970±2.93e-03 sw=0.53737 (bias=-0.0023) [elapsed=0.0s, ETA=0.0s]
+[Stage 1 29/36] n8_b21600uT_r0e+00: exact=nan sse=0.50898±1.78e-07 sw=0.50755 (bias=-0.0014) [elapsed=0.0s, ETA=0.0s]
+[Stage 1 30/36] n8_b21600uT_r4e+07: exact=nan sse=0.55063±2.57e-03 sw=0.54932 (bias=-0.0013) [elapsed=0.0s, ETA=0.0s]
+[Stage 1 31/36] n10_b50uT_r0e+00: exact=nan sse=0.37395±2.69e-05 sw=0.40745 (bias=+0.0335) [elapsed=0.0s, ETA=0.0s]
+[Stage 1 32/36] n10_b50uT_r4e+07: exact=nan sse=0.32774±2.48e-03 sw=0.34735 (bias=+0.0196) [elapsed=167.3s, ETA=20.9s]
+[Stage 1 33/36] n10_b3000uT_r0e+00: exact=nan sse=0.50608±6.65e-07 sw=0.50663 (bias=+0.0006) [elapsed=180.2s, ETA=16.4s]
+[Stage 1 34/36] n10_b3000uT_r4e+07: exact=nan sse=0.53545±2.46e-03 sw=0.53495 (bias=-0.0005) [elapsed=399.3s, ETA=23.5s]
+[Stage 1 35/36] n10_b21600uT_r0e+00: exact=nan sse=0.50653±8.54e-08 sw=0.50709 (bias=+0.0006) [elapsed=412.3s, ETA=11.8s]
+[Stage 1 36/36] n10_b21600uT_r4e+07: exact=nan sse=0.54761±2.29e-03 sw=0.54751 (bias=-0.0001) [elapsed=631.5s, ETA=0.0s]
+[Stage 2 1/25] r_STD=0.00e+00 saved (gpu) [elapsed=3.6s, ETA=86.0s]
+[Stage 2 2/25] r_STD=4.17e+06 saved (gpu) [elapsed=7.1s, ETA=81.9s]
+[Stage 2 3/25] r_STD=8.33e+06 saved (gpu) [elapsed=10.7s, ETA=78.2s]
+[Stage 2 4/25] r_STD=1.25e+07 saved (gpu) [elapsed=14.2s, ETA=74.6s]
+[Stage 2 5/25] r_STD=1.67e+07 saved (gpu) [elapsed=17.7s, ETA=71.0s]
+[Stage 2 6/25] r_STD=2.08e+07 saved (gpu) [elapsed=21.3s, ETA=67.4s]
+[Stage 2 7/25] r_STD=2.50e+07 saved (gpu) [elapsed=24.8s, ETA=63.8s]
+[Stage 2 8/25] r_STD=2.92e+07 saved (gpu) [elapsed=28.4s, ETA=60.3s]
+[Stage 2 9/25] r_STD=3.33e+07 saved (gpu) [elapsed=31.9s, ETA=56.7s]
+[Stage 2 10/25] r_STD=3.75e+07 saved (gpu) [elapsed=35.4s, ETA=53.2s]
+[Stage 2 11/25] r_STD=4.17e+07 saved (gpu) [elapsed=39.0s, ETA=49.6s]
+[Stage 2 12/25] r_STD=4.58e+07 saved (gpu) [elapsed=42.5s, ETA=46.1s]
+[Stage 2 13/25] r_STD=5.00e+07 saved (gpu) [elapsed=46.1s, ETA=42.6s]
+[Stage 2 14/25] r_STD=5.42e+07 saved (gpu) [elapsed=49.7s, ETA=39.1s]
+[Stage 2 15/25] r_STD=5.83e+07 saved (gpu) [elapsed=53.3s, ETA=35.6s]
+[Stage 2 16/25] r_STD=6.25e+07 saved (gpu) [elapsed=56.9s, ETA=32.0s]
+[Stage 2 17/25] r_STD=6.67e+07 saved (gpu) [elapsed=60.6s, ETA=28.5s]
+[Stage 2 18/25] r_STD=7.08e+07 saved (gpu) [elapsed=64.2s, ETA=25.0s]
+[Stage 2 19/25] r_STD=7.50e+07 saved (gpu) [elapsed=67.7s, ETA=21.4s]
+[Stage 2 20/25] r_STD=7.92e+07 saved (gpu) [elapsed=71.3s, ETA=17.8s]
+[Stage 2 21/25] r_STD=8.33e+07 saved (gpu) [elapsed=74.8s, ETA=14.3s]
+[Stage 2 22/25] r_STD=8.75e+07 saved (gpu) [elapsed=78.4s, ETA=10.7s]
+[Stage 2 23/25] r_STD=9.17e+07 saved (gpu) [elapsed=81.9s, ETA=7.1s]
+[Stage 2 24/25] r_STD=9.58e+07 saved (gpu) [elapsed=85.4s, ETA=3.6s]
+[Stage 2 25/25] r_STD=1.00e+08 saved (gpu) [elapsed=89.0s, ETA=0.0s]
+[Stage 3A] Global Halton sweep (1024 pts): min_rank=3, max_rank=6, full_rank_frac=0.018
+[Stage 4] Fig2ab_ErCry4_WDF_pH7_s0.010: Rhat=1.0003 B_half=4.59±0.44 mT prof_id=True
+[Stage 4] Fig2ab_ErCry4_WT_pH7_s0.002: Rhat=1.0002 B_half=5.14±1.07 mT prof_id=True
+[Stage 4] Fig2ab_ErCry4_WT_pH8_s0.010: Rhat=1.0004 B_half=5.14±1.28 mT prof_id=True
+[Stage 4] Fig2ab_ErCry4_WDF_pH7_s0.005: Rhat=1.0002 B_half=4.55±0.22 mT prof_id=True
+[Stage 4] Fig2ab_ErCry4_WT_pH8_s0.002: Rhat=1.0001 B_half=4.79±0.24 mT prof_id=True
+[Stage 4] Fig2ab_ErCry4_WDF_pH7_s0.002: Rhat=1.0002 B_half=4.54±0.09 mT prof_id=True
+[Stage 4] Fig2ab_ErCry4_WT_pH8_s0.005: Rhat=1.0002 B_half=4.87±0.59 mT prof_id=True
+[Stage 4] Fig2ab_ErCry4_WDF_pH7_s0.001: Rhat=1.0003 B_half=4.54±0.04 mT prof_id=True
+[Stage 4] Fig2ab_ErCry4_WT_pH7_s0.001: Rhat=1.0002 B_half=4.97±0.52 mT prof_id=True
+[Stage 4] Fig2ab_ErCry4_WT_pH7_s0.005: Rhat=1.0001 B_half=6.36±3.10 mT prof_id=False
+[Stage 4] Fig2ab_ErCry4_WT_pH8_s0.001: Rhat=1.0006 B_half=4.78±0.12 mT prof_id=True
+[Stage 4] Fig2d_ClCry4_s0.002: Rhat=1.0524 B_half=12.13±10.23 mT prof_id=False
+[Stage 4] Fig2d_ErCry4_s0.010: Rhat=1.0144 B_half=0.21±0.09 mT prof_id=False
+[Stage 4] Fig2d_ErCry4_s0.005: Rhat=1.0071 B_half=0.17±0.05 mT prof_id=False
+[Stage 4] Fig2d_GgCry4_s0.002: Rhat=1.0089 B_half=12.37±7.88 mT prof_id=False
+[Stage 4] Fig2d_ClCry4_s0.010: Rhat=1.0047 B_half=15.56±7.85 mT prof_id=False
+[Stage 4] Fig2d_ClCry4_s0.005: Rhat=1.0111 B_half=15.65±7.84 mT prof_id=False
+[Stage 4] Fig2ab_ErCry4_WT_pH7_s0.010: Rhat=1.0002 B_half=9.54±6.18 mT prof_id=False
+[Stage 4] Fig2d_GgCry4_s0.001: Rhat=1.0012 B_half=4.88±1.99 mT prof_id=True
+[Stage 4] Fig2ab_AtCry1_WT_pH7_s0.001: Rhat=1.0011 B_half=13.94±0.55 mT prof_id=True
+[Stage 4] Fig2ab_AtCry1_WT_pH7_s0.002: Rhat=1.0009 B_half=14.00±1.10 mT prof_id=True
+[Stage 4] Fig2d_ClCry4_s0.001: Rhat=1.0270 B_half=0.31±1.82 mT prof_id=False
+[Stage 4] Fig2d_ErCry4_s0.001: Rhat=1.0097 B_half=0.14±0.01 mT prof_id=False
+[Stage 4] Fig2d_GgCry4_s0.005: Rhat=1.0237 B_half=15.37±8.21 mT prof_id=False
+[Stage 4] Fig2ab_AtCry1_WT_pH7_s0.005: Rhat=1.0005 B_half=14.31±2.75 mT prof_id=True
+[Stage 4] Fig2ab_AtCry1_WT_pH7_s0.010: Rhat=1.0004 B_half=14.58±4.82 mT prof_id=False
+[Stage 4] Fig2d_GgCry4_s0.010: Rhat=1.0211 B_half=15.76±8.07 mT prof_id=False
+[Stage 4] Fig2d_ErCry4_s0.002: Rhat=1.0105 B_half=0.15±0.02 mT prof_id=False
+Campaign complete in 4634.70s (summary: results/heavy_campaign/heavy_campaign_summary.json)

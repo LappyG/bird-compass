@@ -1,0 +1,136 @@
+{
+  "stage": 4,
+  "fit_version": 2,
+  "chains_per_dataset": 4,
+  "steps_per_chain": 16000,
+  "burn_in": 4000,
+  "noise_mode": "published per-point s.e.m. (digitised)",
+  "records": [
+    {
+      "dataset_key": "Fig2ab:AtCry1_WT_pH7",
+      "y_unit": "delta_delta_A_rel",
+      "noise_mode": "published_sem",
+      "rel_noise_floor": null,
+      "noise_std": 0.004477777777777778,
+      "b_half_mle_mT": 13.770833333333332,
+      "reduced_chi2": 0.2691993486216115,
+      "residual_rms": 0.002453565848845114,
+      "model_adequate": true,
+      "rhat": [
+        1.000487121572566,
+        1.000342524143956
+      ],
+      "total_ess": [
+        5456.52276927544,
+        5605.157783084141
+      ],
+      "mean_acceptance": 0.29725,
+      "b_half_mean_mT": 14.724002176118889,
+      "b_half_std_mT": 2.8932130964628953,
+      "b_half_ci95_mT": [
+        9.89777788705172,
+        21.226913649525244
+      ],
+      "profile_b_half_identifiable": true,
+      "profile_b_half_ci_mT": [
+        9.6875,
+        20.916666666666664
+      ]
+    },
+    {
+      "dataset_key": "Fig2ab:ErCry4_WDF_pH7",
+      "y_unit": "delta_delta_A_rel",
+      "noise_mode": "published_sem",
+      "rel_noise_floor": null,
+      "noise_std": 0.005033,
+      "b_half_mle_mT": 4.583333333333333,
+      "reduced_chi2": 0.228705882883019,
+      "residual_rms": 0.0023485882634208775,
+      "model_adequate": true,
+      "rhat": [
+        1.0003361681548897,
+        1.0003584719058178
+      ],
+      "total_ess": [
+        6461.81941496083,
+        6842.744483685746
+      ],
+      "mean_acceptance": 0.31103125,
+      "b_half_mean_mT": 4.573045550651005,
+      "b_half_std_mT": 0.2501672937703974,
+      "b_half_ci95_mT": [
+        4.091648102345705,
+        5.076474980704653
+      ],
+      "profile_b_half_identifiable": true,
+      "profile_b_half_ci_mT": [
+        4.583333333333333,
+        4.583333333333333
+      ]
+    },
+    {
+      "dataset_key": "Fig2ab:ErCry4_WT_pH7",
+      "y_unit": "delta_delta_A_rel",
+      "noise_mode": "published_sem",
+      "rel_noise_floor": null,
+      "noise_std": 0.003024444444444444,
+      "b_half_mle_mT": 4.583333333333333,
+      "reduced_chi2": 0.4845479474088326,
+      "residual_rms": 0.0021749992504041774,
+      "model_adequate": true,
+      "rhat": [
+        1.0002679492653557,
+        1.0007867620711697
+      ],
+      "total_ess": [
+        5819.405888494935,
+        5617.491718074345
+      ],
+      "mean_acceptance": 0.29525,
+      "b_half_mean_mT": 5.617579182308472,
+      "b_half_std_mT": 1.9726433385532867,
+      "b_half_ci95_mT": [
+        2.3904201043887325,
+        10.058743712215835
+      ],
+      "profile_b_half_identifiable": true,
+      "profile_b_half_ci_mT": [
+        2.5416666666666665,
+        8.666666666666666
+      ]
+    },
+    {
+      "dataset_key": "Fig2ab:ErCry4_WT_pH8",
+      "y_unit": "delta_delta_A_rel",
+      "noise_mode": "published_sem",
+      "rel_noise_floor": null,
+      "noise_std": 0.015817777777777778,
+      "b_half_mle_mT": 4.583333333333333,
+      "reduced_chi2": 0.06147340824007125,
+      "residual_rms": 0.0039000865014970896,
+      "model_adequate": true,
+      "rhat": [
+        1.0006473075223474,
+        1.0003113992346622
+      ],
+      "total_ess": [
+        5201.462295038092,
+        4930.529680839678
+      ],
+      "mean_acceptance": 0.286625,
+      "b_half_mean_mT": 5.83064642685001,
+      "b_half_std_mT": 2.606612655593646,
+      "b_half_ci95_mT": [
+        1.6792222106829677,
+        12.055177096878944
+      ],
+      "profile_b_half_identifiable": true,
+      "profile_b_half_ci_mT": [
+        1.5208333333333333,
+        9.6875
+      ]
+    }
+  ],
+  "max_rhat": 1.0007867620711697,
+  "runtime_s": 1.252397833
+}

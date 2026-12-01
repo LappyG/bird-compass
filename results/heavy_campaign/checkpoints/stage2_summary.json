@@ -1,0 +1,14 @@
+{
+  "stage": 2,
+  "grid_shape": [
+    25,
+    25,
+    10
+  ],
+  "n_nuclei": 3,
+  "fraction_peak_ratio_below_1": 0.86768,
+  "fraction_min_snr_above_1000": 0.0,
+  "peak_ratio_coherent_zero_disorder": 3.040585796994813,
+  "peak_ratio_max_disorder": 0.25215390511773544,
+  "runtime_s": 89.15303484804463
+}

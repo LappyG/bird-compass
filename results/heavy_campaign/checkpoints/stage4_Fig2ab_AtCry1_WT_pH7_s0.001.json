@@ -1,0 +1,26 @@
+{
+  "dataset_key": "Fig2ab:AtCry1_WT_pH7",
+  "y_unit": "delta_delta_A_rel",
+  "rel_noise_floor": 0.001,
+  "noise_std": 0.001,
+  "rhat": [
+    1.0005731445123023,
+    1.0011190668948762
+  ],
+  "total_ess": [
+    1852.358726565612,
+    1729.7247862445388
+  ],
+  "mean_acceptance": 0.60228125,
+  "b_half_mean_mT": 13.939864654215674,
+  "b_half_std_mT": 0.5524723764772032,
+  "b_half_ci95_mT": [
+    12.886735078076653,
+    15.052006172169394
+  ],
+  "profile_b_half_identifiable": true,
+  "profile_b_half_ci_mT": [
+    13.770833333333332,
+    14.791666666666666
+  ]
+}

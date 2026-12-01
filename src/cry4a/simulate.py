@@ -133,7 +133,15 @@ def _format_hybrid_discriminator(config: MechanismConfig) -> str:
     if config.amplification is None:
         return ""
 
-    control = build_mechanism("M3", field_T=config.field_T, seed=config.seed)
+    r_std = config.pair_of(config.initial_state).r_std
+    control = build_mechanism(
+        "M3",
+        rates=config.rates,
+        observable_weights=config.observable_weights,
+        field_T=config.field_T,
+        seed=config.seed,
+        r_std=r_std,
+    )
     hybrid = compass_contrast_vs_applied_field(config, HYBRID_SWEEP_T)
     standard = compass_contrast_vs_applied_field(control, HYBRID_SWEEP_T)
 

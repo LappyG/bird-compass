@@ -1,0 +1,157 @@
+{
+ "version": "0.3.0",
+ "notes": "Strictly verified empirical constants from peer-reviewed sources documented in README.md. Raw, digitized, and fitted values are stored in separate collections and never merged.",
+ "raw_records": [
+  {
+   "name": "maglov_operating_field",
+   "value": 0.0216,
+   "unit": "T",
+   "doi": "10.1038/s41586-025-09971-3",
+   "source_location": "Abrahams et al. (2026), operating point",
+   "kind": "raw",
+   "conditions": {
+    "species": "engineered flavoprotein (MagLOV)",
+    "mutant": "MagLOV",
+    "temperature_K": 298.0,
+    "field_T": 0.0216
+   }
+  },
+  {
+   "name": "maglov_odmr_linewidth_fwhm",
+   "value": 80000000.0,
+   "unit": "Hz",
+   "doi": "10.1038/s41586-025-09971-3",
+   "source_location": "Abrahams et al. (2026), ODMR spectrum",
+   "kind": "raw",
+   "conditions": {
+    "species": "engineered flavoprotein (MagLOV)",
+    "mutant": "MagLOV",
+    "temperature_K": 298.0,
+    "field_T": 0.0216
+   }
+  },
+  {
+   "name": "maglov_per_cell_sensitivity",
+   "value": 2.6e-05,
+   "unit": "T/sqrt(Hz)",
+   "doi": "10.1038/s41586-025-09971-3",
+   "source_location": "Abrahams et al. (2026), sensitivity benchmark",
+   "kind": "raw",
+   "conditions": {
+    "species": "engineered flavoprotein (MagLOV)",
+    "mutant": "MagLOV",
+    "temperature_K": 298.0,
+    "field_T": 0.0216
+   }
+  },
+  {
+   "name": "ilov_odmr_linewidth_fwhm",
+   "value": 72500000.0,
+   "unit": "Hz",
+   "doi": "10.1038/s41587-026-03158-5",
+   "source_location": "Meng et al. (2026), iLOV 70-75 MHz linewidth",
+   "kind": "raw",
+   "conditions": {
+    "species": "engineered flavoprotein (iLOV)",
+    "mutant": "iLOV",
+    "temperature_K": 298.0
+   }
+  },
+  {
+   "name": "cracry_odmr_linewidth_fwhm",
+   "value": 100000000.0,
+   "unit": "Hz",
+   "doi": "10.1038/s41587-026-03158-5",
+   "source_location": "Meng et al. (2026), CraCry 95-105 MHz linewidth",
+   "kind": "raw",
+   "conditions": {
+    "species": "Chlamydomonas reinhardtii (CraCry)",
+    "mutant": "wild-type",
+    "temperature_K": 298.0
+   }
+  },
+  {
+   "name": "xu2021_ercry4_wt_ph7_mfe_30mT",
+   "value": -0.01378,
+   "unit": "delta_delta_A_rel",
+   "doi": "10.1038/s41586-021-03618-9",
+   "source_location": "41586_2021_3618_MOESM4_ESM.xlsx / Fig2ab (ErCry4 WT pH7, 30.06 mT)",
+   "kind": "raw",
+   "conditions": {
+    "species": "Erithacus rubecula (ErCry4)",
+    "mutant": "wild-type",
+    "pH": 7.0,
+    "field_T": 0.03006
+   }
+  },
+  {
+   "name": "xu2021_ercry4_wt_ph8_mfe_30mT",
+   "value": -0.07555555555555554,
+   "unit": "delta_delta_A_rel",
+   "doi": "10.1038/s41586-021-03618-9",
+   "source_location": "41586_2021_3618_MOESM4_ESM.xlsx / Fig2ab (ErCry4 WT pH8, 30.0 mT)",
+   "kind": "raw",
+   "conditions": {
+    "species": "Erithacus rubecula (ErCry4)",
+    "mutant": "wild-type",
+    "pH": 8.0,
+    "field_T": 0.03
+   }
+  },
+  {
+   "name": "xu2021_ercry4_wdf_ph7_mfe_30mT",
+   "value": -0.17565,
+   "unit": "delta_delta_A_rel",
+   "doi": "10.1038/s41586-021-03618-9",
+   "source_location": "41586_2021_3618_MOESM4_ESM.xlsx / Fig2ab (ErCry4 WDF pH7, 30.06 mT)",
+   "kind": "raw",
+   "conditions": {
+    "species": "Erithacus rubecula (ErCry4)",
+    "mutant": "WDF",
+    "pH": 7.0,
+    "field_T": 0.03006
+   }
+  }
+ ],
+ "fitted_records": [
+  {
+   "name": "ercry4_r_std_lower",
+   "value": 30000000.0,
+   "unit": "s^-1",
+   "doi": "10.1063/5.0166675",
+   "source_location": "Golesworthy et al. (2023), extracted STD window",
+   "kind": "fitted",
+   "source_model": "Haberkorn radical-pair model with singlet-triplet dephasing",
+   "conditions": {
+    "species": "Erithacus rubecula (ErCry4a)",
+    "mutant": "wild-type"
+   }
+  },
+  {
+   "name": "ercry4_r_std_upper",
+   "value": 60000000.0,
+   "unit": "s^-1",
+   "doi": "10.1063/5.0166675",
+   "source_location": "Golesworthy et al. (2023), extracted STD window",
+   "kind": "fitted",
+   "source_model": "Haberkorn radical-pair model with singlet-triplet dephasing",
+   "conditions": {
+    "species": "Erithacus rubecula (ErCry4a)",
+    "mutant": "wild-type"
+   }
+  },
+  {
+   "name": "meng_long_lived_state_decay_mid",
+   "value": 100.0,
+   "unit": "s^-1",
+   "doi": "10.1038/s41587-026-03158-5",
+   "source_location": "Meng et al. (2026), ms-to-s decay timescale inference",
+   "kind": "fitted",
+   "source_model": "photostationary accumulation of (de)protonated dark state",
+   "conditions": {
+    "species": "engineered flavoprotein (iLOV/CraCry)",
+    "mutant": "wild-type"
+   }
+  }
+ ]
+}

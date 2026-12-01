@@ -1,0 +1,94 @@
+{
+  "quoted_at_utc": "2026-11-30T06:48:12.798792+00:00",
+  "provider": "Open Quantum",
+  "backend": "rigetti:cepheus-1-108q",
+  "shots_per_circuit": 2000,
+  "execution_plan": "Public",
+  "queue_priority": "Standard",
+  "manifest_sha256": "f780192f3c2db3c11ee8e6785ed8e51ef8c31be185c62d11c74168f0a07fecc8",
+  "quoted_credits_per_circuit": {
+    "control_singlet": 1.0,
+    "control_triplet": 1.0,
+    "f0_t0_n0": 1.0,
+    "f0_t0_n1": 1.0,
+    "f1_t0_n0": 1.0,
+    "f1_t0_n1": 1.0
+  },
+  "total_quoted_credits": 6.0,
+  "schema_version": 1,
+  "backend_class_id": "7433acb8-ae52-4bc9-9030-6df68c696538",
+  "queue_depth_at_check": 0,
+  "spark_credits_before": 25,
+  "full_credits_before": 0,
+  "jobs": {
+    "control_singlet": {
+      "job_name": "bird-compass-pilot-2000-control_singlet",
+      "status": "Completed",
+      "job_id": "13e591f6-c5f9-40a4-bc85-6d62931d798e",
+      "preparation_id": "0c5d4177-39fe-4cad-8d7d-5ca17bfc1e76",
+      "attempted_at_utc": "2026-11-30T06:48:12.801098+00:00",
+      "submitted_at_utc": "2026-11-30T06:48:13.348992+00:00",
+      "has_output": true,
+      "has_calibration": true,
+      "credits_used": 1
+    },
+    "control_triplet": {
+      "job_name": "bird-compass-pilot-2000-control_triplet",
+      "status": "Completed",
+      "job_id": "9b805e94-f625-4430-8d89-aedea8250620",
+      "preparation_id": "cae8b52c-e619-4a0c-a430-6ee4337e5287",
+      "attempted_at_utc": "2026-11-30T06:48:13.350083+00:00",
+      "submitted_at_utc": "2026-11-30T06:48:13.872591+00:00",
+      "has_output": true,
+      "has_calibration": true,
+      "credits_used": 1
+    },
+    "f0_t0_n0": {
+      "job_name": "bird-compass-pilot-2000-f0_t0_n0",
+      "status": "Completed",
+      "job_id": "2f4ecefb-c11a-4023-bb6c-b0765466fb5c",
+      "preparation_id": "78703956-46f0-4d8c-8ccd-6e73b2f55e6d",
+      "attempted_at_utc": "2026-11-30T06:48:13.873365+00:00",
+      "submitted_at_utc": "2026-11-30T06:48:14.412112+00:00",
+      "has_output": true,
+      "has_calibration": true,
+      "credits_used": 1
+    },
+    "f0_t0_n1": {
+      "job_name": "bird-compass-pilot-2000-f0_t0_n1",
+      "status": "Completed",
+      "job_id": "31c226ac-f07c-4784-859f-cf72ef3a19d3",
+      "preparation_id": "bb775e26-a401-4daf-af62-1c8d26ef51b8",
+      "attempted_at_utc": "2026-11-30T06:48:14.413113+00:00",
+      "submitted_at_utc": "2026-11-30T06:48:15.037563+00:00",
+      "has_output": true,
+      "has_calibration": true,
+      "credits_used": 1
+    },
+    "f1_t0_n0": {
+      "job_name": "bird-compass-pilot-2000-f1_t0_n0",
+      "status": "Completed",
+      "job_id": "5c065741-395f-48c2-8c5e-d1421a0192d8",
+      "preparation_id": "b0a5a882-0487-4e56-9cf8-610d7f76035b",
+      "attempted_at_utc": "2026-11-30T06:48:15.038400+00:00",
+      "submitted_at_utc": "2026-11-30T06:48:15.798864+00:00",
+      "has_output": true,
+      "has_calibration": true,
+      "credits_used": 1
+    },
+    "f1_t0_n1": {
+      "job_name": "bird-compass-pilot-2000-f1_t0_n1",
+      "status": "Completed",
+      "job_id": "9eb5a6f0-2a67-40b7-9107-2b46a2a69b2c",
+      "preparation_id": "5f69bec5-29a7-4158-9df6-a0834a752ab2",
+      "attempted_at_utc": "2026-11-30T06:48:15.799942+00:00",
+      "submitted_at_utc": "2026-11-30T06:48:16.502612+00:00",
+      "has_output": true,
+      "has_calibration": true,
+      "credits_used": 1
+    }
+  },
+  "last_checked_at_utc": "2026-11-30T06:51:15.614808+00:00",
+  "spark_credits_after": 19,
+  "full_credits_after": 0
+}

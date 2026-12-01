@@ -8,7 +8,8 @@ import numpy as np
 import pytest
 
 from cry4a.mechanisms import MECHANISM_NAMES, build_mechanism
-from cry4a.simulate import run_simulation
+from cry4a.observables import compass_contrast_vs_applied_field
+from cry4a.simulate import HYBRID_SWEEP_T, run_simulation
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SRC = REPO_ROOT / "src"
@@ -71,3 +72,33 @@ def test_cli_prints_observable_table_for_m4() -> None:
     assert completed.returncode == 0, completed.stderr
     assert "M4" in completed.stdout
     assert "RP_E" in completed.stdout
+
+
+def test_cli_m5_forwards_r_std_to_m3_control() -> None:
+    r_std = 4.5e7
+    completed = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "cry4a.simulate",
+            "--mechanism",
+            "M5",
+            "--r-std",
+            str(r_std),
+        ],
+        capture_output=True,
+        text=True,
+        cwd=REPO_ROOT,
+        env={"PYTHONPATH": str(SRC), "PATH": "/usr/bin:/bin"},
+        check=False,
+    )
+
+    assert completed.returncode == 0, completed.stderr
+    dephased_m3 = compass_contrast_vs_applied_field(
+        build_mechanism("M3", r_std=r_std), HYBRID_SWEEP_T
+    )
+    coherent_m3 = compass_contrast_vs_applied_field(
+        build_mechanism("M3", r_std=0.0), HYBRID_SWEEP_T
+    )
+    assert f"{dephased_m3[-1]:>+16.6e}" in completed.stdout
+    assert f"{coherent_m3[-1]:>+16.6e}" not in completed.stdout

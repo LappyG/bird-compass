@@ -1,0 +1,245 @@
+{
+  "schema_version": 1,
+  "model": "coherent synthetic radical pair, two electrons and one spin-1/2 nucleus",
+  "qubits": {
+    "electron_1": 0,
+    "electron_2": 1,
+    "nucleus": 2
+  },
+  "field_direction": [
+    0,
+    0,
+    1
+  ],
+  "electron_gyromagnetic_ratio_rad_s_T": 176085963000.0,
+  "hyperfine_rad_s": [
+    [
+      17600000.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      17600000.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      88000000.0
+    ]
+  ],
+  "nuclear_basis_weights": [
+    0.5,
+    0.5
+  ],
+  "singlet_outcome": "00",
+  "circuits": {
+    "control_singlet": {
+      "control": true,
+      "reference_p_singlet": 1.0,
+      "ideal_counts_probabilities": {
+        "00": 0.9999999999999996,
+        "01": 5.004680467665246e-34,
+        "10": 0.0,
+        "11": 0.0
+      },
+      "logical_depth_before_measurement": 6,
+      "logical_cx_count": 2,
+      "qasm_sha256": "a19b128fd6c80ff02f42de7dc175507e3eb463c842a20d6c0c16b8f08e5d32de"
+    },
+    "control_triplet": {
+      "control": true,
+      "reference_p_singlet": 0.0,
+      "ideal_counts_probabilities": {
+        "00": 5.004680467665246e-34,
+        "01": 0.9999999999999996,
+        "10": 0.0,
+        "11": 0.0
+      },
+      "logical_depth_before_measurement": 7,
+      "logical_cx_count": 2,
+      "qasm_sha256": "ee8863c9da67ae3a23bec550e93c056f0392deb6875cc0a7eae31f2962f50b8e"
+    },
+    "f0_t0_n0": {
+      "field_uT": 0.0,
+      "time_us": 0.15,
+      "nucleus": 0,
+      "reference_p_singlet": 0.3833099650427716,
+      "ideal_counts_probabilities": {
+        "00": 0.3833099650427715,
+        "01": 0.1474855623586581,
+        "10": 0.2346022362992851,
+        "11": 0.234602236299285
+      },
+      "logical_depth_before_measurement": 16,
+      "logical_cx_count": 6,
+      "qasm_sha256": "47aaa05c83373d9213f66a810020ecc32f1fb2c4914325e422b5e6923e68196e"
+    },
+    "f0_t0_n1": {
+      "field_uT": 0.0,
+      "time_us": 0.15,
+      "nucleus": 1,
+      "reference_p_singlet": 0.3833099650427716,
+      "ideal_counts_probabilities": {
+        "00": 0.3833099650427713,
+        "01": 0.1474855623586581,
+        "10": 0.234602236299285,
+        "11": 0.234602236299285
+      },
+      "logical_depth_before_measurement": 16,
+      "logical_cx_count": 6,
+      "qasm_sha256": "c647b24c81dcbbca072eb4315d3235e2395fc9af5116522f55c6271581ae4370"
+    },
+    "f0_t1_n0": {
+      "field_uT": 0.0,
+      "time_us": 0.35,
+      "nucleus": 0,
+      "reference_p_singlet": 0.9746257354547216,
+      "ideal_counts_probabilities": {
+        "00": 0.9746257354547222,
+        "01": 0.023479834480556638,
+        "10": 0.0009472150323603984,
+        "11": 0.0009472150323603984
+      },
+      "logical_depth_before_measurement": 16,
+      "logical_cx_count": 6,
+      "qasm_sha256": "d9832432bcba62770864e927263a8fbeb36981b388d5ab3fa518db59818cbabd"
+    },
+    "f0_t1_n1": {
+      "field_uT": 0.0,
+      "time_us": 0.35,
+      "nucleus": 1,
+      "reference_p_singlet": 0.9746257354547216,
+      "ideal_counts_probabilities": {
+        "00": 0.9746257354547224,
+        "01": 0.023479834480556662,
+        "10": 0.0009472150323603982,
+        "11": 0.0009472150323603984
+      },
+      "logical_depth_before_measurement": 16,
+      "logical_cx_count": 6,
+      "qasm_sha256": "823d7865a69d306b333eb6980c603325cf038235f1c9f31ed50cc1e735d92de0"
+    },
+    "f0_t2_n0": {
+      "field_uT": 0.0,
+      "time_us": 0.65,
+      "nucleus": 0,
+      "reference_p_singlet": 0.028185227182221256,
+      "ideal_counts_probabilities": {
+        "00": 0.028185227182221512,
+        "01": 0.8292996356340389,
+        "10": 0.07125756859186942,
+        "11": 0.07125756859186942
+      },
+      "logical_depth_before_measurement": 16,
+      "logical_cx_count": 6,
+      "qasm_sha256": "be05eceb08bd7d7655c50a4c1178c0f0199d0be4992f1a2dc4a9f87594681fb6"
+    },
+    "f0_t2_n1": {
+      "field_uT": 0.0,
+      "time_us": 0.65,
+      "nucleus": 1,
+      "reference_p_singlet": 0.028185227182221256,
+      "ideal_counts_probabilities": {
+        "00": 0.028185227182221533,
+        "01": 0.8292996356340386,
+        "10": 0.07125756859186938,
+        "11": 0.07125756859186938
+      },
+      "logical_depth_before_measurement": 16,
+      "logical_cx_count": 6,
+      "qasm_sha256": "f7abb9220965315afb49b7fa067781439ce68a1163a93514ebfb74b6b8ab8f14"
+    },
+    "f1_t0_n0": {
+      "field_uT": 50.0,
+      "time_us": 0.15,
+      "nucleus": 0,
+      "reference_p_singlet": 0.42141848434021495,
+      "ideal_counts_probabilities": {
+        "00": 0.4214184843402151,
+        "01": 0.1822465910116785,
+        "10": 0.19816746232405327,
+        "11": 0.19816746232405327
+      },
+      "logical_depth_before_measurement": 16,
+      "logical_cx_count": 6,
+      "qasm_sha256": "83b0e1aff15166976e84a1085106a2c472d5ed18962e5638d558fb30ba7f57c9"
+    },
+    "f1_t0_n1": {
+      "field_uT": 50.0,
+      "time_us": 0.15,
+      "nucleus": 1,
+      "reference_p_singlet": 0.5129079868287552,
+      "ideal_counts_probabilities": {
+        "00": 0.5129079868287549,
+        "01": 0.09075708852313816,
+        "10": 0.19816746232405327,
+        "11": 0.19816746232405333
+      },
+      "logical_depth_before_measurement": 16,
+      "logical_cx_count": 6,
+      "qasm_sha256": "13a1acd0fbbaf90b1c8830054926bfeb0df6df53c6e2fdf74b32c37f64cbd5e6"
+    },
+    "f1_t1_n0": {
+      "field_uT": 50.0,
+      "time_us": 0.35,
+      "nucleus": 0,
+      "reference_p_singlet": 0.4153597404759538,
+      "ideal_counts_probabilities": {
+        "00": 0.41535974047595303,
+        "01": 0.549195712450772,
+        "10": 0.017722273536637082,
+        "11": 0.017722273536637082
+      },
+      "logical_depth_before_measurement": 16,
+      "logical_cx_count": 6,
+      "qasm_sha256": "7bf71927bc78e45df57f92ce49896f0ebc2569c88a75f76b623132e1d2d9064f"
+    },
+    "f1_t1_n1": {
+      "field_uT": 50.0,
+      "time_us": 0.35,
+      "nucleus": 1,
+      "reference_p_singlet": 0.7033906498266446,
+      "ideal_counts_probabilities": {
+        "00": 0.703390649826645,
+        "01": 0.2611648031000804,
+        "10": 0.017722273536637082,
+        "11": 0.017722273536637082
+      },
+      "logical_depth_before_measurement": 16,
+      "logical_cx_count": 6,
+      "qasm_sha256": "dd4f3ac7f51276d2b3e6abd430fc380dd06716f40293e50f0edb58b6682bbcde"
+    },
+    "f1_t2_n0": {
+      "field_uT": 50.0,
+      "time_us": 0.65,
+      "nucleus": 0,
+      "reference_p_singlet": 0.891566265855664,
+      "ideal_counts_probabilities": {
+        "00": 0.8915662658556622,
+        "01": 0.10338515502260087,
+        "10": 0.0025242895608682567,
+        "11": 0.0025242895608682567
+      },
+      "logical_depth_before_measurement": 16,
+      "logical_cx_count": 6,
+      "qasm_sha256": "f4c166407d1d12eff02155975668d124b34e827949051a827e8d1d8f4bfb0f90"
+    },
+    "f1_t2_n1": {
+      "field_uT": 50.0,
+      "time_us": 0.65,
+      "nucleus": 1,
+      "reference_p_singlet": 0.9949386134005767,
+      "ideal_counts_probabilities": {
+        "00": 0.9949386134005755,
+        "01": 1.2807477687717632e-05,
+        "10": 0.002524289560868259,
+        "11": 0.002524289560868258
+      },
+      "logical_depth_before_measurement": 16,
+      "logical_cx_count": 6,
+      "qasm_sha256": "5c87bd6d32a1ee7ec7f6d5cae8291dd75a49da658c291ac2b020ceba9e8853fe"
+    }
+  }
+}

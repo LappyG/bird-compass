@@ -1,0 +1,557 @@
+{
+  "data_kind": "synthetic fluorescence",
+  "seed": 20261130,
+  "trials": 200,
+  "model": {
+    "lineshape": "Lorentzian dip",
+    "fwhm_mhz": 80.0,
+    "simulated_brightness_half_life_exposure_units": 45.0,
+    "assumed_brightness_half_life_exposure_units": 45.0,
+    "independent_gaussian_fluorescence_noise_std": 0.004,
+    "center_prior_grid_mhz": {
+      "min": -55.0,
+      "max": 55.0,
+      "step": 0.5,
+      "normal_prior_scale": 16.0
+    },
+    "unbleached_brightness_and_dip_depth_prior_mean": [
+      1.0,
+      0.025
+    ],
+    "unbleached_brightness_and_dip_depth_prior_std": [
+      0.06,
+      0.004
+    ]
+  },
+  "protocol": {
+    "target_posterior_std_mhz": 3.0,
+    "exposure_units_per_acquisition": 1,
+    "budget_exposure_units": 90,
+    "shared_scout_detunings_mhz": [
+      0.0,
+      -20.0,
+      20.0,
+      -50.0,
+      50.0,
+      -120.0,
+      120.0
+    ],
+    "adaptive_and_fixed_uniform_candidates_mhz": [
+      -120.0,
+      -110.0,
+      -100.0,
+      -90.0,
+      -80.0,
+      -70.0,
+      -60.0,
+      -50.0,
+      -40.0,
+      -30.0,
+      -20.0,
+      -10.0,
+      0.0,
+      10.0,
+      20.0,
+      30.0,
+      40.0,
+      50.0,
+      60.0,
+      70.0,
+      80.0,
+      90.0,
+      100.0,
+      110.0,
+      120.0
+    ],
+    "fixed_flanks_candidates_mhz": [
+      -20.0,
+      20.0,
+      -30.0,
+      30.0,
+      -40.0,
+      40.0,
+      -120.0,
+      120.0
+    ],
+    "fixed_order": "randomized before measuring, then repeated",
+    "pairing": "same true parameters and frame-indexed noise across policies"
+  },
+  "summary": {
+    "adaptive": {
+      "mean_exposure_units": 22.705,
+      "median_exposure_units": 21.0,
+      "reached_target": 199,
+      "median_final_posterior_std_mhz": 2.97339188885047,
+      "center_bias_mhz": -0.06520204961227397,
+      "center_rmse_mhz": 2.8123045056197187,
+      "interval_95_coverage": 0.96
+    },
+    "fixed_uniform": {
+      "mean_exposure_units": 75.14,
+      "median_exposure_units": 90.0,
+      "reached_target": 77,
+      "median_final_posterior_std_mhz": 3.181105232476187,
+      "center_bias_mhz": 0.23510816368889492,
+      "center_rmse_mhz": 3.548499329588232,
+      "interval_95_coverage": 0.93
+    },
+    "fixed_flanks": {
+      "mean_exposure_units": 54.805,
+      "median_exposure_units": 45.0,
+      "reached_target": 138,
+      "median_final_posterior_std_mhz": 2.992045953657864,
+      "center_bias_mhz": 0.08954419463041209,
+      "center_rmse_mhz": 3.2939678341669048,
+      "interval_95_coverage": 0.965
+    }
+  },
+  "adaptive_mean_exposure_savings_pct": {
+    "fixed_uniform": 69.7830715996806,
+    "fixed_flanks": 58.57129823921176
+  },
+  "paired_exposure_when_both_reach_target": {
+    "fixed_uniform": {
+      "both_reached_target": 77,
+      "adaptive_mean_exposure_savings_pct": 66.32137443153108
+    },
+    "fixed_flanks": {
+      "both_reached_target": 138,
+      "adaptive_mean_exposure_savings_pct": 47.760639286377994
+    }
+  },
+  "example": {
+    "trial": 0,
+    "true_center_mhz": -15.0,
+    "sweeps": {
+      "adaptive": {
+        "acquisitions": [
+          {
+            "detuning_mhz": 0.0,
+            "fluorescence": 0.9742856597784431,
+            "center_estimate_mhz": 0.0,
+            "posterior_std_mhz": 15.890569579336514
+          },
+          {
+            "detuning_mhz": -20.0,
+            "fluorescence": 0.9558625222250554,
+            "center_estimate_mhz": -8.858338189116019,
+            "posterior_std_mhz": 14.528269853051649
+          },
+          {
+            "detuning_mhz": 20.0,
+            "fluorescence": 0.9553768445332272,
+            "center_estimate_mhz": -16.673529407481258,
+            "posterior_std_mhz": 8.555153120472438
+          },
+          {
+            "detuning_mhz": -50.0,
+            "fluorescence": 0.9451728932188879,
+            "center_estimate_mhz": -10.298482563874725,
+            "posterior_std_mhz": 5.262903055415129
+          },
+          {
+            "detuning_mhz": 50.0,
+            "fluorescence": 0.9400599475195455,
+            "center_estimate_mhz": -11.755538906194474,
+            "posterior_std_mhz": 4.6259044984449975
+          },
+          {
+            "detuning_mhz": -120.0,
+            "fluorescence": 0.9193069003666248,
+            "center_estimate_mhz": -12.395061930325562,
+            "posterior_std_mhz": 4.8276558677408365
+          },
+          {
+            "detuning_mhz": 120.0,
+            "fluorescence": 0.9177649799728115,
+            "center_estimate_mhz": -12.398868835985706,
+            "posterior_std_mhz": 4.595298548358692
+          },
+          {
+            "detuning_mhz": -40.0,
+            "fluorescence": 0.8821917716460842,
+            "center_estimate_mhz": -12.56906681407947,
+            "posterior_std_mhz": 4.151233414320016
+          },
+          {
+            "detuning_mhz": 10.0,
+            "fluorescence": 0.8647423451170113,
+            "center_estimate_mhz": -11.765549336696994,
+            "posterior_std_mhz": 3.862933444574648
+          },
+          {
+            "detuning_mhz": -40.0,
+            "fluorescence": 0.8509590525919711,
+            "center_estimate_mhz": -13.308935126429528,
+            "posterior_std_mhz": 3.5939809177077726
+          },
+          {
+            "detuning_mhz": 10.0,
+            "fluorescence": 0.8404235285181288,
+            "center_estimate_mhz": -13.301568913937432,
+            "posterior_std_mhz": 3.407612326210406
+          },
+          {
+            "detuning_mhz": -40.0,
+            "fluorescence": 0.8256896385686064,
+            "center_estimate_mhz": -14.11082954629737,
+            "posterior_std_mhz": 3.2152182718801043
+          },
+          {
+            "detuning_mhz": -40.0,
+            "fluorescence": 0.8096358366763962,
+            "center_estimate_mhz": -15.404484293836727,
+            "posterior_std_mhz": 3.0652448108364547
+          },
+          {
+            "detuning_mhz": 10.0,
+            "fluorescence": 0.8098081146043082,
+            "center_estimate_mhz": -16.855617380278908,
+            "posterior_std_mhz": 2.952065026998908
+          }
+        ],
+        "center_interval_95_mhz": [
+          -22.751820300038773,
+          -11.071853810429525
+        ],
+        "reached_target": true
+      },
+      "fixed_uniform": {
+        "acquisitions": [
+          {
+            "detuning_mhz": 0.0,
+            "fluorescence": 0.9742856597784431,
+            "center_estimate_mhz": 0.0,
+            "posterior_std_mhz": 15.890569579336514
+          },
+          {
+            "detuning_mhz": -20.0,
+            "fluorescence": 0.9558625222250554,
+            "center_estimate_mhz": -8.858338189116019,
+            "posterior_std_mhz": 14.528269853051649
+          },
+          {
+            "detuning_mhz": 20.0,
+            "fluorescence": 0.9553768445332272,
+            "center_estimate_mhz": -16.673529407481258,
+            "posterior_std_mhz": 8.555153120472438
+          },
+          {
+            "detuning_mhz": -50.0,
+            "fluorescence": 0.9451728932188879,
+            "center_estimate_mhz": -10.298482563874725,
+            "posterior_std_mhz": 5.262903055415129
+          },
+          {
+            "detuning_mhz": 50.0,
+            "fluorescence": 0.9400599475195455,
+            "center_estimate_mhz": -11.755538906194474,
+            "posterior_std_mhz": 4.6259044984449975
+          },
+          {
+            "detuning_mhz": -120.0,
+            "fluorescence": 0.9193069003666248,
+            "center_estimate_mhz": -12.395061930325562,
+            "posterior_std_mhz": 4.8276558677408365
+          },
+          {
+            "detuning_mhz": 120.0,
+            "fluorescence": 0.9177649799728115,
+            "center_estimate_mhz": -12.398868835985706,
+            "posterior_std_mhz": 4.595298548358692
+          },
+          {
+            "detuning_mhz": 10.0,
+            "fluorescence": 0.8821917716460842,
+            "center_estimate_mhz": -12.952511001337047,
+            "posterior_std_mhz": 4.3241465337906995
+          },
+          {
+            "detuning_mhz": 90.0,
+            "fluorescence": 0.8825625808752348,
+            "center_estimate_mhz": -12.954241364006803,
+            "posterior_std_mhz": 4.335573137175744
+          },
+          {
+            "detuning_mhz": -10.0,
+            "fluorescence": 0.8430936705465222,
+            "center_estimate_mhz": -13.085249610770141,
+            "posterior_std_mhz": 3.9670376487276466
+          },
+          {
+            "detuning_mhz": 40.0,
+            "fluorescence": 0.8513086150682961,
+            "center_estimate_mhz": -13.228035117865069,
+            "posterior_std_mhz": 3.905034504936191
+          },
+          {
+            "detuning_mhz": -60.0,
+            "fluorescence": 0.8336670657986229,
+            "center_estimate_mhz": -13.804884580176097,
+            "posterior_std_mhz": 3.749477350001692
+          },
+          {
+            "detuning_mhz": 80.0,
+            "fluorescence": 0.8257164873751174,
+            "center_estimate_mhz": -13.734351330032437,
+            "posterior_std_mhz": 3.8006293512311187
+          },
+          {
+            "detuning_mhz": 30.0,
+            "fluorescence": 0.8175435317783565,
+            "center_estimate_mhz": -15.052548555629153,
+            "posterior_std_mhz": 3.624920373856727
+          },
+          {
+            "detuning_mhz": 100.0,
+            "fluorescence": 0.8066149674019557,
+            "center_estimate_mhz": -15.039193894095044,
+            "posterior_std_mhz": 3.6123696300053445
+          },
+          {
+            "detuning_mhz": -80.0,
+            "fluorescence": 0.7888196238610692,
+            "center_estimate_mhz": -15.11633123533776,
+            "posterior_std_mhz": 3.5595469490030633
+          },
+          {
+            "detuning_mhz": -100.0,
+            "fluorescence": 0.7771433891771413,
+            "center_estimate_mhz": -15.32456828280264,
+            "posterior_std_mhz": 3.560616397435336
+          },
+          {
+            "detuning_mhz": -90.0,
+            "fluorescence": 0.7602802978720009,
+            "center_estimate_mhz": -15.983444624909776,
+            "posterior_std_mhz": 3.590500221022443
+          },
+          {
+            "detuning_mhz": 0.0,
+            "fluorescence": 0.7382842879620933,
+            "center_estimate_mhz": -15.610815217700537,
+            "posterior_std_mhz": 3.4887915866790697
+          },
+          {
+            "detuning_mhz": 120.0,
+            "fluorescence": 0.7478157538504512,
+            "center_estimate_mhz": -15.617729953240934,
+            "posterior_std_mhz": 3.47441073747503
+          },
+          {
+            "detuning_mhz": 110.0,
+            "fluorescence": 0.7333064505608052,
+            "center_estimate_mhz": -15.611228493837862,
+            "posterior_std_mhz": 3.4814451002383593
+          },
+          {
+            "detuning_mhz": 60.0,
+            "fluorescence": 0.7223018683644815,
+            "center_estimate_mhz": -15.695683544306334,
+            "posterior_std_mhz": 3.462013229255131
+          },
+          {
+            "detuning_mhz": -20.0,
+            "fluorescence": 0.6958221488559543,
+            "center_estimate_mhz": -15.400925774136331,
+            "posterior_std_mhz": 3.4697816946386544
+          },
+          {
+            "detuning_mhz": -110.0,
+            "fluorescence": 0.7050480798485018,
+            "center_estimate_mhz": -15.103660249185635,
+            "posterior_std_mhz": 3.4245110309531275
+          },
+          {
+            "detuning_mhz": -30.0,
+            "fluorescence": 0.6643723751495328,
+            "center_estimate_mhz": -17.46398348724551,
+            "posterior_std_mhz": 3.161210622824057
+          },
+          {
+            "detuning_mhz": -120.0,
+            "fluorescence": 0.6726552637082132,
+            "center_estimate_mhz": -17.741156563942084,
+            "posterior_std_mhz": 3.1928921047979584
+          },
+          {
+            "detuning_mhz": -40.0,
+            "fluorescence": 0.6491793656141541,
+            "center_estimate_mhz": -19.201876253374497,
+            "posterior_std_mhz": 3.040620588911143
+          },
+          {
+            "detuning_mhz": 50.0,
+            "fluorescence": 0.6562473328233988,
+            "center_estimate_mhz": -19.217379760599737,
+            "posterior_std_mhz": 3.0323229223827286
+          },
+          {
+            "detuning_mhz": -50.0,
+            "fluorescence": 0.6337257663227277,
+            "center_estimate_mhz": -20.0613090132065,
+            "posterior_std_mhz": 2.9449538444607906
+          }
+        ],
+        "center_interval_95_mhz": [
+          -25.83765460178009,
+          -14.218952369861965
+        ],
+        "reached_target": true
+      },
+      "fixed_flanks": {
+        "acquisitions": [
+          {
+            "detuning_mhz": 0.0,
+            "fluorescence": 0.9742856597784431,
+            "center_estimate_mhz": 0.0,
+            "posterior_std_mhz": 15.890569579336514
+          },
+          {
+            "detuning_mhz": -20.0,
+            "fluorescence": 0.9558625222250554,
+            "center_estimate_mhz": -8.858338189116019,
+            "posterior_std_mhz": 14.528269853051649
+          },
+          {
+            "detuning_mhz": 20.0,
+            "fluorescence": 0.9553768445332272,
+            "center_estimate_mhz": -16.673529407481258,
+            "posterior_std_mhz": 8.555153120472438
+          },
+          {
+            "detuning_mhz": -50.0,
+            "fluorescence": 0.9451728932188879,
+            "center_estimate_mhz": -10.298482563874725,
+            "posterior_std_mhz": 5.262903055415129
+          },
+          {
+            "detuning_mhz": 50.0,
+            "fluorescence": 0.9400599475195455,
+            "center_estimate_mhz": -11.755538906194474,
+            "posterior_std_mhz": 4.6259044984449975
+          },
+          {
+            "detuning_mhz": -120.0,
+            "fluorescence": 0.9193069003666248,
+            "center_estimate_mhz": -12.395061930325562,
+            "posterior_std_mhz": 4.8276558677408365
+          },
+          {
+            "detuning_mhz": 120.0,
+            "fluorescence": 0.9177649799728115,
+            "center_estimate_mhz": -12.398868835985706,
+            "posterior_std_mhz": 4.595298548358692
+          },
+          {
+            "detuning_mhz": 30.0,
+            "fluorescence": 0.890676170430939,
+            "center_estimate_mhz": -13.171400368307157,
+            "posterior_std_mhz": 4.366782150422478
+          },
+          {
+            "detuning_mhz": 40.0,
+            "fluorescence": 0.8759679821954764,
+            "center_estimate_mhz": -12.953717053661807,
+            "posterior_std_mhz": 4.3397730789142726
+          },
+          {
+            "detuning_mhz": 20.0,
+            "fluorescence": 0.8554833873968752,
+            "center_estimate_mhz": -12.271892333045393,
+            "posterior_std_mhz": 4.184087916830184
+          },
+          {
+            "detuning_mhz": -40.0,
+            "fluorescence": 0.8404235285181288,
+            "center_estimate_mhz": -13.202793197157872,
+            "posterior_std_mhz": 3.7834423546234284
+          },
+          {
+            "detuning_mhz": -120.0,
+            "fluorescence": 0.8427051410620504,
+            "center_estimate_mhz": -13.247095813524075,
+            "posterior_std_mhz": 3.7685554949278783
+          },
+          {
+            "detuning_mhz": -30.0,
+            "fluorescence": 0.8051777306444611,
+            "center_estimate_mhz": -15.408392861675198,
+            "posterior_std_mhz": 3.439323025740699
+          },
+          {
+            "detuning_mhz": -20.0,
+            "fluorescence": 0.8024127157675809,
+            "center_estimate_mhz": -14.851989150831612,
+            "posterior_std_mhz": 3.6384607502134494
+          },
+          {
+            "detuning_mhz": 120.0,
+            "fluorescence": 0.8073615300915699,
+            "center_estimate_mhz": -14.818251844721724,
+            "posterior_std_mhz": 3.612726096357389
+          },
+          {
+            "detuning_mhz": 30.0,
+            "fluorescence": 0.784317334949753,
+            "center_estimate_mhz": -14.669171386410726,
+            "posterior_std_mhz": 3.5488183633424812
+          },
+          {
+            "detuning_mhz": 40.0,
+            "fluorescence": 0.7727646618278773,
+            "center_estimate_mhz": -14.399763025317492,
+            "posterior_std_mhz": 3.5374383752696996
+          },
+          {
+            "detuning_mhz": 20.0,
+            "fluorescence": 0.7512473005402228,
+            "center_estimate_mhz": -13.0015028418241,
+            "posterior_std_mhz": 3.3931065913772325
+          },
+          {
+            "detuning_mhz": -40.0,
+            "fluorescence": 0.7423488434877857,
+            "center_estimate_mhz": -13.401762014525369,
+            "posterior_std_mhz": 3.2553210078042656
+          },
+          {
+            "detuning_mhz": -120.0,
+            "fluorescence": 0.7466469427924037,
+            "center_estimate_mhz": -13.285674702026801,
+            "posterior_std_mhz": 3.2172887656601508
+          },
+          {
+            "detuning_mhz": -30.0,
+            "fluorescence": 0.7137060266539688,
+            "center_estimate_mhz": -14.073766567190884,
+            "posterior_std_mhz": 3.1105806377593357
+          },
+          {
+            "detuning_mhz": -20.0,
+            "fluorescence": 0.7035098210397356,
+            "center_estimate_mhz": -14.122841414776424,
+            "posterior_std_mhz": 3.0821278751166377
+          },
+          {
+            "detuning_mhz": 120.0,
+            "fluorescence": 0.7177397267368236,
+            "center_estimate_mhz": -14.004427398052808,
+            "posterior_std_mhz": 3.025581506927345
+          },
+          {
+            "detuning_mhz": 30.0,
+            "fluorescence": 0.6981048863822585,
+            "center_estimate_mhz": -14.513578355060833,
+            "posterior_std_mhz": 2.9912786253253896
+          }
+        ],
+        "center_interval_95_mhz": [
+          -20.663553136810165,
+          -8.860813503214947
+        ],
+        "reached_target": true
+      }
+    }
+  }
+}

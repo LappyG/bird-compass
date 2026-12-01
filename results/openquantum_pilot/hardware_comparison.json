@@ -1,0 +1,132 @@
+{
+  "controls": [
+    {
+      "circuit": "control_singlet",
+      "shots": 2000,
+      "p_singlet": 0.944,
+      "reference_p_singlet": 1.0,
+      "shot_interval_95": [
+        0.9330459959530119,
+        0.9532516660612355
+      ],
+      "expected_outcome": "00",
+      "observed_most_frequent_outcome": "00",
+      "observed_expected_outcome_fraction": 0.944
+    },
+    {
+      "circuit": "control_triplet",
+      "shots": 2000,
+      "p_singlet": 0.081,
+      "reference_p_singlet": 0.0,
+      "shot_interval_95": [
+        0.06983042853923943,
+        0.09377605708245051
+      ],
+      "expected_outcome": "01",
+      "observed_most_frequent_outcome": "01",
+      "observed_expected_outcome_fraction": 0.9095
+    }
+  ],
+  "comparisons": [
+    {
+      "field_uT": 0.0,
+      "time_us": 0.35,
+      "p_singlet": 0.7125,
+      "reference_p_singlet": 0.9746257354547216,
+      "hardware_minus_reference": -0.2621257354547216,
+      "shot_interval_95_approx": [
+        0.6903489003638932,
+        0.7335861987916241
+      ],
+      "nuclear_strata": [
+        {
+          "circuit": "f0_t0_n0",
+          "shots": 2000,
+          "p_singlet": 0.8345,
+          "reference_p_singlet": 0.9746257354547216,
+          "shot_interval_97_5": [
+            0.8150404468788661,
+            0.8522832739094659
+          ]
+        },
+        {
+          "circuit": "f0_t0_n1",
+          "shots": 2000,
+          "p_singlet": 0.5905,
+          "reference_p_singlet": 0.9746257354547216,
+          "shot_interval_97_5": [
+            0.5656573538489204,
+            0.6148891236737825
+          ]
+        }
+      ]
+    },
+    {
+      "field_uT": 50.0,
+      "time_us": 0.35,
+      "p_singlet": 0.4065,
+      "reference_p_singlet": 0.5593751951512992,
+      "hardware_minus_reference": -0.15287519515129921,
+      "shot_interval_95_approx": [
+        0.3822206167448424,
+        0.4312479396267298
+      ],
+      "nuclear_strata": [
+        {
+          "circuit": "f1_t0_n0",
+          "shots": 2000,
+          "p_singlet": 0.369,
+          "reference_p_singlet": 0.4153597404759538,
+          "shot_interval_97_5": [
+            0.3451720698049821,
+            0.3934844102450283
+          ]
+        },
+        {
+          "circuit": "f1_t0_n1",
+          "shots": 2000,
+          "p_singlet": 0.444,
+          "reference_p_singlet": 0.7033906498266446,
+          "shot_interval_97_5": [
+            0.4192691636847028,
+            0.4690114690084314
+          ]
+        }
+      ]
+    }
+  ],
+  "incomplete": [],
+  "field_contrast": {
+    "definition": "P(singlet at 0 \u00b5T) \u2212 P(singlet at 50 \u00b5T), at 0.35 \u00b5s",
+    "estimate": 0.30600000000000005,
+    "reference": 0.41525054030342246,
+    "shot_interval_95_approx": [
+      0.25365350586786306,
+      0.35644343928014466
+    ],
+    "interval_method": "Bonferroni-adjusted Wilson intervals over the four independent nuclear-basis shot groups"
+  },
+  "backend": "rigetti:cepheus-1-108q",
+  "provider": "Open Quantum",
+  "execution_plan": "Public",
+  "queue_priority": "Standard",
+  "shots_per_circuit": 2000,
+  "job_ids": {
+    "control_singlet": "13e591f6-c5f9-40a4-bc85-6d62931d798e",
+    "control_triplet": "9b805e94-f625-4430-8d89-aedea8250620",
+    "f0_t0_n0": "2f4ecefb-c11a-4023-bb6c-b0765466fb5c",
+    "f0_t0_n1": "31c226ac-f07c-4784-859f-cf72ef3a19d3",
+    "f1_t0_n0": "5c065741-395f-48c2-8c5e-d1421a0192d8",
+    "f1_t0_n1": "9eb5a6f0-2a67-40b7-9107-2b46a2a69b2c"
+  },
+  "manifest_sha256": "f780192f3c2db3c11ee8e6785ed8e51ef8c31be185c62d11c74168f0a07fecc8",
+  "counts_sha256": "1ebbe5ce792429ff422a16dbac3a630c9203a4aed31c2a5880253e332ecce0db",
+  "spark_credits_before": 25,
+  "spark_credits_after": 19,
+  "quoted_spark_credits": 6.0,
+  "limits": [
+    "The synthetic spin model encodes the field as circuit gate angles.",
+    "The hardware contrast measures compiled circuit outputs. The controls can simplify during compilation and assess readout and bit ordering.",
+    "The intervals cover shot sampling and omit systematic uncertainty from readout, compiling, calibration drift, and gate noise."
+  ]
+}

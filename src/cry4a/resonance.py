@@ -86,8 +86,7 @@ def resonance_jacobian(
     cry4a.identifiability.finite_difference_jacobian. A single field yields a
     rank-1 Jacobian in (g, field_offset); two distinct fields restore full rank.
     """
-    g_factor, field_offset = float(params[0]), float(params[1])
-    return np.array(
-        [resonance_frequency(g_factor, field + field_offset) for field in fields_T],
-        dtype=float,
+    g_factor, field_offset = params[0], params[1]
+    return np.asarray(
+        [resonance_frequency(g_factor, field + field_offset) for field in fields_T]
     )

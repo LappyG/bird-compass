@@ -1,0 +1,26 @@
+{
+  "dataset_key": "Fig2ab:ErCry4_WT_pH7",
+  "y_unit": "delta_delta_A_rel",
+  "rel_noise_floor": 0.005,
+  "noise_std": 0.005,
+  "rhat": [
+    0.9999944206116554,
+    1.0000957800763806
+  ],
+  "total_ess": [
+    4892.683263982243,
+    5052.967452317247
+  ],
+  "mean_acceptance": 0.35526562500000003,
+  "b_half_mean_mT": 6.3638331130024905,
+  "b_half_std_mT": 3.1004954076026543,
+  "b_half_ci95_mT": [
+    1.3762421688652398,
+    13.530809258407956
+  ],
+  "profile_b_half_identifiable": false,
+  "profile_b_half_ci_mT": [
+    -Infinity,
+    11.729166666666666
+  ]
+}

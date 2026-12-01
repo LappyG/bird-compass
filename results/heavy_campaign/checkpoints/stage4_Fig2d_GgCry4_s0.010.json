@@ -1,0 +1,26 @@
+{
+  "dataset_key": "Fig2d:GgCry4",
+  "y_unit": "mfe_percent",
+  "rel_noise_floor": 0.01,
+  "noise_std": 1.0,
+  "rhat": [
+    1.0211429944385735,
+    1.000743434287008
+  ],
+  "total_ess": [
+    710.4164766214592,
+    1800.0994274984948
+  ],
+  "mean_acceptance": 0.344859375,
+  "b_half_mean_mT": 15.756508183102177,
+  "b_half_std_mT": 8.071104448029256,
+  "b_half_ci95_mT": [
+    2.102534335315452,
+    32.782320635579794
+  ],
+  "profile_b_half_identifiable": false,
+  "profile_b_half_ci_mT": [
+    -Infinity,
+    Infinity
+  ]
+}
