@@ -44,7 +44,7 @@ and a re-audit of Xu \textit{et al.} (2021)}
 \author{Manan Awasthi\\
 \small Independent researcher\\
 \small \texttt{github.com/LappyG/bird-compass}}
-\date{1 December 2026 \quad (preprint v1.1.0)}
+\date{1 December 2026 \quad (preprint v1.1.2)}
 
 \begin{document}
 \maketitle
@@ -77,7 +77,7 @@ per-point standard errors digitised from their Fig.~2 gives
 $\Bhalf = 5.6\pm2.0$~mT (ErCry4 WT pH~7), $5.8\pm2.6$~mT (pH~8),
 $4.57\pm0.25$~mT (WDF) and $14.7\pm2.9$~mT (AtCry1), consistent with the
 published $4.9\pm1.6$ and $14.3\pm1.7$~mT. All code, data and checkpoints are
-released as \texttt{cry4a} v1.1.0.
+released as \texttt{cry4a} v1.1.2.
 \end{abstract}
 
 \section{Introduction}
@@ -131,7 +131,7 @@ where $\mathbf{A}_i$ are hyperfine tensors and $J$, $D$ the exchange and
 dipolar couplings. The density matrix obeys
 $\dot\rho = -i[H,\rho] + \mathcal{D}[\rho] - \tfrac12\{k_S P_S+k_T P_T,\rho\}$,
 with Haberkorn recombination \cite{Haberkorn1976} and, optionally, $T_1/T_2$
-and singlet--triplet dephasing. The singlet yield is
+and singlet--triplet dephasing. The singlet yield \cite{Timmel1998} is
 $\Phi_S=k_S\int_0^\infty \mathrm{Tr}[P_S\rho(t)]\,\dd t$, evaluated exactly as
 $-k_S\,\mathrm{Tr}[P_S\mathcal{L}^{-1}\rho(0)]$ when the Liouvillian
 $\mathcal{L}$ is invertible.
@@ -155,13 +155,14 @@ the M3 response at the same field, so that values above one indicate
 amplification.
 
 \subsection{Bayesian optimal experimental design}
-For a design $\xi$ and parameters $\theta$, the expected information gain is
+For a design $\xi$ and parameters $\theta$, the expected information gain
+\cite{Chaloner1995} is
 \begin{equation}
 \EIG(\xi)=\mathbb{E}_{p(y|\xi)}
 \!\left[\log\frac{p(y|\theta,\xi)}{p(y|\xi)}\right],
 \end{equation}
 estimated by a nested Monte Carlo average over the prior and the likelihood.
-Sequential designs are built greedily: at each design size the optimiser is
+Sequential designs are built greedily \cite{White2016}: at each design size the optimiser is
 warm-started from the previous optimum with the new control duplicated. Because
 the duplicated control is feasible, the achievable EIG cannot decrease; this
 removes the non-monotonicity seen in cold-started runs and provides a
@@ -173,8 +174,8 @@ For the Xu field sweeps we fit a two-parameter phenomenological MARY curve
 \Delta A(B)=A\,\frac{B^2}{B^2+\Bhalf^2},
 \end{equation}
 with a Gaussian likelihood, four MCMC chains of 16000 steps (4000 burn-in),
-split-$\hat R$ convergence, and a one-dimensional profile likelihood for
-$\Bhalf$. The noise is either a flat relative floor or the published per-point
+split-$\hat R$ convergence \cite{Gelman1992}, and a one-dimensional profile
+likelihood \cite{Raue2009} for $\Bhalf$. The noise is either a flat relative floor or the published per-point
 standard error of the mean. The Xu source-data workbook contains means only;
 we therefore digitised the Fig.~2a,b error bars from the published image,
 with an estimated quantisation of $\pm0.04$ percentage points and the zero-field
@@ -198,24 +199,20 @@ $+4.6$ to $+5.0$ points. By \SI{3}{\milli\tesla} it has changed sign
 $-0.23$ and $-0.10$ points. The crossover lies between \SI{0.5}{\milli\tesla}
 and \SI{3}{\milli\tesla}, i.e.\ in the geomagnetic range.
 
-The existence of a low-field discrepancy is not itself new. SW is known to miss
-long-time spin correlation \cite{Manolopoulos2013}, and Wong, Benjamin and Hore
-found that the anisotropic components of the hyperfine tensors abolish the
-low-field feature that the isotropic calculation predicts for the FAD--Trp pair
-\cite{Wong2023}. What the present calculation adds is the \emph{signed} bias of
-SW against an exact quantum reference on a common tensor set across the whole
-\SI{50}{\micro\tesla}--\SI{21.6}{\milli\tesla} range, which locates the crossover
-instead of only naming the low-field regime as unreliable.
+The low-field discrepancy itself is not new: SW misses long-time spin
+correlation \cite{Manolopoulos2013}, and hyperfine anisotropy is known to abolish
+the predicted low-field feature for FAD--Trp \cite{Wong2023}. What is added here
+is the \emph{signed} bias against an exact quantum reference on a common tensor
+set across \SI{50}{\micro\tesla}--\SI{21.6}{\milli\tesla}, which locates the
+crossover rather than only naming the low-field regime as unreliable.
 
-Truncating the hyperfine set also changes the answer: at \SI{3}{\milli\tesla}
-the same-nuclei SW yield is $0.4311$ whereas the full-molecule SW yield is
-$0.4196$, a difference larger than the SW--quantum bias itself. Convergence with
-nucleus count is already documented --- $B_{1/2}$ stabilises only near 20 nuclei
-in the exact and semiclassical calculations of Wong \textit{et al.}
-\cite{Wong2023}, and tensor-network singlet yields converge with a 16-nucleus
-cutoff \cite{Hino2025} --- so the point is not that truncation matters, but that
-its error is comparable to the forward-model error being tested. A validation
-study that reports one without the other is not controlling for the other.
+Truncation also matters: at \SI{3}{\milli\tesla} the same-nuclei SW yield is
+$0.4311$ against $0.4196$ for the full molecule, a difference larger than the
+SW--quantum bias. Nucleus-count convergence is documented --- $B_{1/2}$
+stabilises near 20 nuclei \cite{Wong2023} and tensor-network yields converge with
+a 16-nucleus cutoff \cite{Hino2025} --- so the claim is not that truncation
+matters but that its error rivals the forward-model error under test; a study
+reporting one without the other is not controlling for the other.
 
 \begin{table}[t]
 \centering
@@ -283,7 +280,8 @@ suppression.}
 A 1024-point Halton sweep over six kinetic rates, each spanning six orders of
 magnitude, never reaches full rank except in $1.76\%$ of points (18/1024); the
 minimum rank is three and the median smallest singular-value ratio is
-$9.4\times10^{-18}$. The kinetic scheme is therefore structurally sloppy over
+$9.4\times10^{-18}$. The kinetic scheme is therefore structurally sloppy
+\cite{Gutenkunst2007} over
 most of the plausible space.
 
 The important degeneracy for mechanism discrimination is between recombination
@@ -385,6 +383,14 @@ whereas WT pH~7 moves to $\WTpHSeven$~mT and the pH~8 uncertainty changes by
 \PHpHEightFactor. A flat floor is not wrong, but it is an assumption; the
 published per-point errors are preferable when they can be recovered.
 
+Finally, $\Bhalf$ in Cry4a is not a material constant: it grows with
+pump--probe delay, a signature of singlet--triplet dephasing with
+$r_{\rm STD}=3$--$6\times10^{7}\,{\rm s}^{-1}$ \cite{Golesworthy2023}. Xu
+\textit{et al.} quote one value per protein at one delay, so our re-fit recovers
+the half-field of that curve at that delay, not a delay-independent hyperfine
+parameter; comparison with hyperfine-only baselines such as the $2.46$~mT of
+Wong \textit{et al.} \cite{Wong2023} should be read accordingly.
+
 \begin{table}[t]
 \centering
 \small
@@ -470,7 +476,7 @@ as a systematic review.
 
 \section{Reproducibility}
 \begin{sloppypar}
-The \texttt{cry4a} package (v1.1.0) contains the forward models, SW and SSE
+The \texttt{cry4a} package (tag \texttt{v1.1.2}) contains the forward models, SW and SSE
 solvers, BOED, profile likelihood and MCMC code, the bundled Xu source data with
 digitised standard errors, and the real RadicalPy tensor extract. The campaign
 is reproduced by \texttt{python scripts/run\_heavy\_campaign.py}; the SEM
@@ -481,11 +487,13 @@ dataset provenance, spin dynamics, inference and campaign smoke paths.
 \end{sloppypar}
 
 \section*{Acknowledgements}
-This work used the RadicalPy 1.0.9 hyperfine database (MIT licence) and the
-public Xu \textit{et al.} source data. No external funding.
+Used the RadicalPy 1.0.9 hyperfine database (MIT licence) and the public Xu
+\textit{et al.} source data. No external funding.
 
 \begin{thebibliography}{99}
-\small
+\footnotesize
+\setlength{\itemsep}{0pt}
+\setlength{\parsep}{0pt}
 \bibitem{Xu2021} J.~Xu \textit{et al.}, Magnetic sensitivity of cryptochrome 4
 from a migratory songbird, \textit{Nature} \textbf{594}, 535--540 (2021).
 \bibitem{Ritz2000} T.~Ritz, S.~Adem and K.~Schulten, A model for
@@ -497,6 +505,9 @@ of electron spin motion in radicals including the effect of electron hopping,
 \bibitem{Manolopoulos2013} D.~E.~Manolopoulos and P.~J.~Hore, An improved
 semiclassical theory of radical pair recombination reactions,
 \textit{J.\ Chem.\ Phys.} \textbf{139}, 124106 (2013).
+\bibitem{Golesworthy2023} M.~J.~Golesworthy \textit{et al.}, Singlet--triplet
+dephasing in radical pairs in avian cryptochromes leads to time-dependent
+magnetic field effects, \textit{J.\ Chem.\ Phys.} \textbf{159}, 105102 (2023).
 \bibitem{Wong2023} S.~Y.~Wong, P.~Benjamin and P.~J.~Hore, Magnetic field
 effects on radical pair reactions: estimation of $B_{1/2}$ for
 flavin--tryptophan radical pairs in cryptochromes,
@@ -523,8 +534,6 @@ simulation using multiple sequences, \textit{Stat.\ Sci.} \textbf{7}, 457--472
 (1992).
 \bibitem{White2016} A.~White \textit{et al.}, Optimal experimental design for
 sloppy models, arXiv:1602.05135 (2016).
-\bibitem{Smith2024} Smith \textit{et al.}, Quantum Fisher information for
-compass direction, arXiv:2401.02923 (2024).
 \end{thebibliography}
 
 \end{document}
